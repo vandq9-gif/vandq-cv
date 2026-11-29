@@ -1,6 +1,19 @@
 /* Danh sách bài viết */
 const POSTS = [
  {
+  "slug": "deepc-run-royale-2026-10km-53-36",
+  "title": "DeepC Run Royale 2026: 10km trong 53:36 – thành quả đầu tiên sau khi rời nhà máy",
+  "date": "2026-11-29",
+  "desc": "Sáng 29/11/2026, tôi hoàn thành 10km tại DeepC Run Royale với thời gian chip 53:36, nhanh hơn hơn 6 phút so với giải đầu tiên một tháng trước. Câu chuyện về sức khỏe – thành quả rõ ràng nhất sau khi nghỉ việc.",
+  "short": "Chip 53:36, hạng chung #113, nhanh hơn hơn 6 phút so với giải đầu tiên một tháng trước. Sau khi rời nhà máy, thành quả rõ ràng nhất của tôi là sức khỏe.",
+  "cat": "Sức khỏe & kỷ luật",
+  "emoji": "🏅",
+  "color": "#0a9d6c",
+  "key": "suc-khoe",
+  "img": "images/posts/deepc-race/cover.jpg",
+  "read": 5
+ },
+ {
   "slug": "9-nam-ca-12-tieng-va-ngay-toi-cam-bib-10km",
   "title": "9 năm ca 12 tiếng – và ngày tôi cầm trên tay tấm BIB 10km",
   "date": "2026-11-28",
