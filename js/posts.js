@@ -10,7 +10,7 @@ const POSTS = [
   "emoji": "🏅",
   "color": "#0a9d6c",
   "key": "suc-khoe",
-  "img": "images/posts/deepc-race/cover.jpg",
+  "img": "images/posts/deepc-race/cover-dich.jpg",
   "read": 5
  },
  {
