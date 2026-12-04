@@ -842,14 +842,15 @@ TABS.pass = async m => {
 };
 
 /* ---------- Mẫu CV in ---------- */
-Object.assign(LABEL, { code: "Mã mẫu", note: "Mô tả ngắn (hiện khi chọn mẫu)", defaultId: "Mẫu mặc định khi bấm In (mã mẫu)", showPhoto: "Kèm ảnh chân dung", common: "Phần dùng chung mọi mẫu", website: "Website ghi trên CV", education: "Học vấn & chứng chỉ", awards: "Thành tích", tools: "Công cụ", languages: "Ngôn ngữ", interests: "Sở thích", templates: "Các mẫu CV", position: "Vị trí ứng tuyển (dòng dưới tên)", summary: "Mục tiêu & tóm tắt", highlights: "4 ô số liệu nổi bật", experience: "Kinh nghiệm làm việc", skills: "Kỹ năng", role: "Chức danh", org: "Công ty", time: "Thời gian", bullets: "Gạch đầu dòng" });
+Object.assign(LABEL, { code: "Mã mẫu", note: "Mô tả ngắn (hiện khi chọn mẫu)", defaultId: "Vị trí mặc định (mã)", defaultDesign: "Mẫu thiết kế mặc định", accent: "Màu nhấn mặc định", showPhoto: "Kèm ảnh chân dung", common: "Phần dùng chung mọi mẫu", website: "Website ghi trên CV", education: "Học vấn & chứng chỉ", awards: "Thành tích", tools: "Công cụ", languages: "Ngôn ngữ", interests: "Sở thích", templates: "Các mẫu CV", position: "Vị trí ứng tuyển (dòng dưới tên)", summary: "Mục tiêu & tóm tắt", highlights: "4 ô số liệu nổi bật", experience: "Kinh nghiệm làm việc", skills: "Kỹ năng", role: "Chức danh", org: "Công ty", time: "Thời gian", bullets: "Gạch đầu dòng" });
 Object.assign(HINT, { bullets: "mỗi dòng một ý", skills: "mỗi dòng một kỹ năng", awards: "mỗi dòng một thành tích", tools: "mỗi dòng một mục", languages: "mỗi dòng một mục", position: "ví dụ: Kế toán tổng hợp" });
 TABS.cvprint = async m => {
   const d = await loadData("js/cv-print.js");
   const C = d.CV_PRINT;
   const p = pane(m, "🖨️ Mẫu CV in / xuất PDF", "Khi nhà tuyển dụng (hoặc anh) bấm “In / lưu CV thành PDF” ở trang Hồ sơ, web cho chọn một trong các mẫu này và in gọn trong 1 trang A4. Tên, số điện thoại, email, ảnh lấy từ mục Thông tin &amp; logo.");
   const c0 = h(`<div class="card"><h3>Cài đặt</h3></div>`);
-  c0.appendChild(fieldFor(C, "defaultId")); c0.appendChild(fieldFor(C, "showPhoto"));
+  ["defaultId", "defaultDesign", "accent", "showPhoto"].forEach(k => { if (k in C) c0.appendChild(fieldFor(C, k)); });
+  c0.appendChild(h(`<p class="hint">Mẫu thiết kế: <code>modern</code> Hiện đại · <code>banner</code> Thanh lịch · <code>dark</code> Nổi bật · <code>classic</code> Cổ điển · <code>minimal</code> Tối giản</p>`));
   c0.appendChild(h(`<p class="hint">Mã các mẫu: ${C.templates.map(t => `<code>${esc(t.code)}</code>`).join(" ")}</p>`));
   p.appendChild(c0);
   const c1 = h(`<div class="card"><h3>Các mẫu theo vị trí ứng tuyển</h3><p class="hint" style="margin-bottom:8px">Mỗi mẫu có tóm tắt, số liệu nổi bật, kinh nghiệm và kỹ năng riêng. Nên giữ mỗi mẫu gọn để vừa 1 trang. Muốn thêm mẫu mới: bấm ＋ Thêm mục rồi điền.</p></div>`);

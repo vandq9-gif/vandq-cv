@@ -1,6 +1,8 @@
 /* Mẫu CV khi in / xuất PDF – sửa trong /admin (mục Mẫu CV in) */
 const CV_PRINT = {
   "defaultId": "tro-ly",
+  "defaultDesign": "modern",
+  "accent": "#0f766e",
   "showPhoto": true,
   "common": {
     "website": "vandq.id.vn",
