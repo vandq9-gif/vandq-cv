@@ -113,6 +113,7 @@ code{background:#f1efeb;border-radius:5px;padding:1px 5px;font-size:12.5px}
     <button data-tab="projects">🧩 <span class="tx">Dự án</span></button>
     <button data-tab="pass">🔒 <span class="tx">Mật khẩu dùng thử</span></button>
     <button data-tab="docs">📄 <span class="tx">Ảnh chứng chỉ</span></button>
+    <button data-tab="cvprint">🖨️ <span class="tx">Mẫu CV in</span></button>
     <button data-tab="videos">🎬 <span class="tx">Video</span></button>
     <button data-tab="run">🏃 <span class="tx">Chạy bộ</span></button>
     <div class="grp">Thiết lập</div>
@@ -301,6 +302,7 @@ const imgUrl = p => !p ? "" : /^(https?:|data:|blob:)/.test(p) ? p : (PREVIEW[p]
 const DATA_FILES = {
   "js/profile.js": { names: ["PROFILE", "SOCIAL", "SITE"], head: { PROFILE: "/* ====== THÔNG TIN CÁ NHÂN – sửa trong /admin ====== */", SOCIAL: "/* Mạng xã hội – điền link là web tự hiện khung nhúng */", SITE: "/* Menu, chữ trên đầu trang và chân trang – sửa trong /admin */" } },
   "js/posts.js": { names: ["POSTS"], head: { POSTS: "/* Danh sách bài viết */" } },
+  "js/cv-print.js": { names: ["CV_PRINT"], head: { CV_PRINT: "/* Mẫu CV khi in / xuất PDF – sửa trong /admin (mục Mẫu CV in) */" } },
   "js/content.js": { names: ["VIDEOS", "RUN_STATS", "RUN_MILESTONES", "PROJECTS"], head: { VIDEOS: "/* Video nổi bật (TikTok) */", RUN_STATS: "/* Hành trình chạy bộ */", RUN_MILESTONES: "", PROJECTS: "/* Dự án / sản phẩm tự xây dựng – demo chạy bằng DỮ LIỆU ẢO */" } }
 };
 const DATA = {};
@@ -837,6 +839,27 @@ TABS.pass = async m => {
   };
   p.appendChild(h(`<div class="hint" style="margin:4px 0 10px">Ghi chú: mỗi lần mở ứng dụng, mật khẩu luôn được kiểm tra lại – anh khóa, xóa hoặc mật khẩu hết hạn là chặn ngay lần mở sau. Mọi bản demo chỉ chứa dữ liệu ảo.</div>`));
   saveBar(p, "Lưu mật khẩu", () => { stagePass(); toast("Đã lưu – bấm 🚀 Xuất bản để có hiệu lực."); });
+};
+
+/* ---------- Mẫu CV in ---------- */
+Object.assign(LABEL, { code: "Mã mẫu", note: "Mô tả ngắn (hiện khi chọn mẫu)", defaultId: "Mẫu mặc định khi bấm In (mã mẫu)", showPhoto: "Kèm ảnh chân dung", common: "Phần dùng chung mọi mẫu", website: "Website ghi trên CV", education: "Học vấn & chứng chỉ", awards: "Thành tích", tools: "Công cụ", languages: "Ngôn ngữ", interests: "Sở thích", templates: "Các mẫu CV", position: "Vị trí ứng tuyển (dòng dưới tên)", summary: "Mục tiêu & tóm tắt", highlights: "4 ô số liệu nổi bật", experience: "Kinh nghiệm làm việc", skills: "Kỹ năng", role: "Chức danh", org: "Công ty", time: "Thời gian", bullets: "Gạch đầu dòng" });
+Object.assign(HINT, { bullets: "mỗi dòng một ý", skills: "mỗi dòng một kỹ năng", awards: "mỗi dòng một thành tích", tools: "mỗi dòng một mục", languages: "mỗi dòng một mục", position: "ví dụ: Kế toán tổng hợp" });
+TABS.cvprint = async m => {
+  const d = await loadData("js/cv-print.js");
+  const C = d.CV_PRINT;
+  const p = pane(m, "🖨️ Mẫu CV in / xuất PDF", "Khi nhà tuyển dụng (hoặc anh) bấm “In / lưu CV thành PDF” ở trang Hồ sơ, web cho chọn một trong các mẫu này và in gọn trong 1 trang A4. Tên, số điện thoại, email, ảnh lấy từ mục Thông tin &amp; logo.");
+  const c0 = h(`<div class="card"><h3>Cài đặt</h3></div>`);
+  c0.appendChild(fieldFor(C, "defaultId")); c0.appendChild(fieldFor(C, "showPhoto"));
+  c0.appendChild(h(`<p class="hint">Mã các mẫu: ${C.templates.map(t => `<code>${esc(t.code)}</code>`).join(" ")}</p>`));
+  p.appendChild(c0);
+  const c1 = h(`<div class="card"><h3>Các mẫu theo vị trí ứng tuyển</h3><p class="hint" style="margin-bottom:8px">Mỗi mẫu có tóm tắt, số liệu nổi bật, kinh nghiệm và kỹ năng riêng. Nên giữ mỗi mẫu gọn để vừa 1 trang. Muốn thêm mẫu mới: bấm ＋ Thêm mục rồi điền.</p></div>`);
+  c1.appendChild(listEditor(C.templates, null, { titleKey: "name", make: () => { const n = JSON.parse(JSON.stringify(C.templates[0])); n.code = "mau-moi-" + Date.now().toString(36); n.name = "Mẫu mới"; return n; } }));
+  p.appendChild(c1);
+  const c2 = h(`<div class="card"><h3>Phần dùng chung (học vấn, thành tích, công cụ…)</h3></div>`);
+  Object.keys(C.common).forEach(k => c2.appendChild(fieldFor(C.common, k)));
+  p.appendChild(c2);
+  p.appendChild(h(`<p class="hint">Xem thử: mở trang Hồ sơ trên web → bấm “In / lưu CV thành PDF” (sau khi Xuất bản khoảng 1 phút).</p>`));
+  saveBar(p, "Lưu mẫu CV", () => { stageData("js/cv-print.js", "Mẫu CV in"); toast("Đã lưu – bấm 🚀 Xuất bản."); });
 };
 
 /* ---------- Ảnh & tệp ---------- */

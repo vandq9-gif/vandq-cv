@@ -157,7 +157,7 @@
     const facts = [["Khu vực", P.area], ["Điện thoại", P.phone && `<a href="tel:${P.phone}">${P.phone}</a>`], ["Email", P.email && `<a href="mailto:${P.email}">${P.email}</a>`],
       ["Kinh nghiệm", "9 năm sản xuất"], ["Học vấn", "QTKD – năm 3"], ["Chứng chỉ", "2 chứng chỉ kế toán"]].filter(f => f[1]);
     $("#facts").innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
-    $("#print-cv").addEventListener("click", () => print());
+    $("#print-cv").addEventListener("click", () => window.CVPDF ? CVPDF.open() : print());
   }
 
   /* ---------- Danh sách bài viết ---------- */
