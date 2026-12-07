@@ -8,28 +8,17 @@ const VIDEOS = [
     "pinned": true
   },
   {
+    "id": "7716206241965411604",
+    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2",
+    "views": "0",
+    "tag": "Chạy bộ",
+    "pinned": false
+  },
+  {
     "id": "7710803177699872007",
     "title": "P7: Đôi khi mình chẳng còn lựa chọn nào khác – chỉ vì một tờ giấy",
     "views": "46.4K",
     "tag": "Kinh nghiệm làm việc"
-  },
-  {
-    "id": "7710932747144957202",
-    "title": "Thay đổi công việc, bạn đem được bao nhiêu thứ sang công ty mới?",
-    "views": "3.2K",
-    "tag": "Kinh nghiệm làm việc"
-  },
-  {
-    "id": "7711339486709304594",
-    "title": "P9: Sau 9 năm, lần đầu tôi đưa ra quyết định cho bản thân",
-    "views": "521",
-    "tag": "Nghỉ việc"
-  },
-  {
-    "id": "7709153021829090578",
-    "title": "Không cần học đại học vẫn thành công?",
-    "views": "666",
-    "tag": "Học tập"
   },
   {
     "id": "7706851282635590920",
@@ -50,12 +39,6 @@ const VIDEOS = [
     "tag": "Chạy bộ"
   },
   {
-    "id": "7708425643930815751",
-    "title": "Trăm ngày nắng, có một ngày mưa – hôm nay gãy bài long run",
-    "views": "448",
-    "tag": "Chạy bộ"
-  },
-  {
     "id": "7711712204197760308",
     "title": "P10: 30 tuổi được trọng dụng, 40 tuổi lớp lãnh đạo trẻ lên – vì mình đứng yên quá lâu",
     "views": "3.2K",
@@ -66,13 +49,6 @@ const VIDEOS = [
     "title": "Tranh cãi mãi về tổ trưởng sản xuất – nói tổng quát cho anh em hiểu",
     "views": "13.2K",
     "tag": "Kinh nghiệm làm việc"
-  },
-  {
-    "id": "7608578844013939986",
-    "title": "Thất nghiệp có đáng sợ? Hành trình nghỉ việc còn 9 ngày nữa",
-    "views": "83.5K",
-    "tag": "Nghỉ việc",
-    "pinned": true
   }
 ];
 
