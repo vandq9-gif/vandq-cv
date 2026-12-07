@@ -5,50 +5,58 @@ const VIDEOS = [
     "title": "Nghỉ việc sau 9 năm khó hơn tôi nghĩ",
     "views": "130.8K",
     "tag": "Nghỉ việc",
-    "pinned": true
+    "pinned": true,
+    "fixTitle": false
   },
   {
     "id": "7716206241965411604",
     "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2",
     "views": "0",
     "tag": "Chạy bộ",
-    "pinned": false
+    "pinned": false,
+    "fixTitle": false
   },
   {
     "id": "7710803177699872007",
     "title": "P7: Đôi khi mình chẳng còn lựa chọn nào khác – chỉ vì một tờ giấy",
     "views": "46.4K",
-    "tag": "Kinh nghiệm làm việc"
+    "tag": "Kinh nghiệm làm việc",
+    "fixTitle": false
   },
   {
     "id": "7706851282635590920",
     "title": "PR 10 km – 49:40",
     "views": "263",
-    "tag": "Chạy bộ"
+    "tag": "Chạy bộ",
+    "fixTitle": false
   },
   {
     "id": "7709839953856826642",
     "title": "Việc học có thực sự còn giá trị?",
     "views": "552",
-    "tag": "Học tập"
+    "tag": "Học tập",
+    "fixTitle": false
   },
   {
     "id": "7708926537755528455",
     "title": "Chẳng cần thể hiện với ai, rèn luyện kỷ luật mỗi ngày",
     "views": "467",
-    "tag": "Chạy bộ"
+    "tag": "Chạy bộ",
+    "fixTitle": false
   },
   {
     "id": "7711712204197760308",
     "title": "P10: 30 tuổi được trọng dụng, 40 tuổi lớp lãnh đạo trẻ lên – vì mình đứng yên quá lâu",
     "views": "3.2K",
-    "tag": "Kinh nghiệm làm việc"
+    "tag": "Kinh nghiệm làm việc",
+    "fixTitle": false
   },
   {
     "id": "7707844987957923090",
     "title": "Tranh cãi mãi về tổ trưởng sản xuất – nói tổng quát cho anh em hiểu",
     "views": "13.2K",
-    "tag": "Kinh nghiệm làm việc"
+    "tag": "Kinh nghiệm làm việc",
+    "fixTitle": false
   }
 ];
 

@@ -9,7 +9,14 @@
   const P = typeof PROFILE !== "undefined" ? PROFILE : {};
   const S = typeof SOCIAL !== "undefined" ? SOCIAL : {};
   const posts = (typeof POSTS !== "undefined" ? POSTS : []).map(p => ({ ...p, img: p.img || ((P.covers || {})[p.slug]) }));
-  const videos = typeof VIDEOS !== "undefined" ? VIDEOS : [];
+  /* Dữ liệu TikTok tự cập nhật (js/tiktok-data.js do GitHub Actions ghi): tiêu đề, lượt xem, tác giả */
+  const LIVE = typeof TIKTOK_LIVE !== "undefined" ? TIKTOK_LIVE : { videos: {}, channels: {} };
+  const fmtN = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(n);
+  const cleanTitle = t => String(t || "").replace(/(\s*#[^\s#]+)+\s*$/g, "").trim();
+  const videos = (typeof VIDEOS !== "undefined" ? VIDEOS : []).map(v => {
+    const l = (LIVE.videos || {})[v.id]; if (!l) return v;
+    return Object.assign({}, v, { title: v.fixTitle && (v.title || "").trim() ? v.title : (cleanTitle(l.title) || v.title), views: l.views != null ? fmtN(l.views) : v.views, author: l.author || v.author });
+  });
   const fmtDate = d => { const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y}`; };
   const initials = (typeof SITE !== "undefined" && SITE.initials) || "VĐ";
   const zaloUrl = P.zalo ? "https://zalo.me/" + P.zalo : "";
@@ -67,7 +74,8 @@
 
   /* ---------- Thẻ video ---------- */
   const thumbCache = {};
-  const vcard = v => `<a class="vcard reveal" href="https://www.tiktok.com/@vandq96/video/${v.id}" target="_blank" rel="noopener" data-vid="${v.id}" aria-label="Xem video: ${esc(v.title)}">
+  const vurl = (id, a) => `https://www.tiktok.com/@${a || (((LIVE.videos || {})[id] || {}).author) || "vandq96"}/video/${id}`;
+  const vcard = v => `<a class="vcard reveal" href="${vurl(v.id, v.author)}" target="_blank" rel="noopener" data-vid="${v.id}" data-inline aria-label="Xem video: ${esc(v.title)}">
     <img alt="" loading="lazy" src="${root}images/videos/${v.id}.jpg" onerror="this.remove()">
     ${v.pinned ? '<span class="pin">📌 Ghim</span>' : ""}<span class="play">▶</span>
     <span class="vinfo"><span class="vtag">${esc(v.tag)}</span><h3>${esc(v.title)}</h3><div class="views">▶ ${esc(v.views)} lượt xem</div></span></a>`;
@@ -94,7 +102,7 @@
       addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
     }
     $(".frame", modal).innerHTML = `<iframe src="https://www.tiktok.com/embed/v2/${id}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video TikTok"></iframe>`;
-    $(".m-foot", modal).innerHTML = `<a href="https://www.tiktok.com/@vandq96/video/${id}" target="_blank" rel="noopener">Mở trên TikTok ↗</a>`;
+    $(".m-foot", modal).innerHTML = `<a href="${vurl(id)}" target="_blank" rel="noopener">Mở trên TikTok ↗</a>`;
     modal.classList.add("open"); document.body.style.overflow = "hidden";
     $(".modal-close", modal).focus();
   }
@@ -102,9 +110,23 @@
   const canEmbed = /(^|\.)vandq\.id\.vn$|netlify\.app$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-vid]"); if (!b) return;
-    if (canEmbed) { e.preventDefault(); openVideo(b.dataset.vid); }
-    else if (b.tagName !== "A") { e.preventDefault(); window.open("https://www.tiktok.com/@vandq96/video/" + b.dataset.vid, "_blank", "noopener"); }
+    if (canEmbed && b.hasAttribute("data-inline")) { e.preventDefault(); playInline(b); }
+    else if (canEmbed) { e.preventDefault(); openVideo(b.dataset.vid); }
+    else if (b.tagName !== "A") { e.preventDefault(); window.open(vurl(b.dataset.vid), "_blank", "noopener"); }
   });
+  /* Phát video ngay trong thẻ (không bật cửa sổ nổi) */
+  function stopInline() {
+    $$(".vcard.playing").forEach(p => { const a = p._orig; if (a) p.replaceWith(a); });
+  }
+  function playInline(card) {
+    stopInline();
+    const id = card.dataset.vid, box = document.createElement("div");
+    box.className = "vcard playing"; box._orig = card;
+    box.innerHTML = `<iframe src="https://www.tiktok.com/player/v1/${id}?autoplay=1&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Video TikTok"></iframe>
+      <div class="vbar"><a href="${card.href}" target="_blank" rel="noopener">TikTok ↗</a><button type="button" aria-label="Đóng video">✕</button></div>`;
+    $("button", box).onclick = () => box.replaceWith(card);
+    card.replaceWith(box);
+  }
 
   /* ---------- Avatar ---------- */
   const avatar = (el, ph = P.photo) => { if (!el) return; el.innerHTML = ph ? `<img src="${root}${ph}" alt="${esc(P.name)}">` : `<div class="avatar-empty">${initials}</div>`; };
@@ -187,7 +209,11 @@
     const render = () => { grid.innerHTML = videos.filter(v => cur === "Tất cả" || v.tag === cur).map(vcard).join(""); reveal(); };
     f.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; cur = b.dataset.t; $$(".chip", f).forEach(x => x.classList.toggle("active", x === b)); render(); });
     render();
-    const st = S.tiktokStats || {};
+    const st = Object.assign({}, S.tiktokStats || {});
+    const lc = (LIVE.channels || {}).vandq96;
+    if (lc) { st.followers = fmtN(lc.followers); st.likes = fmtN(lc.likes); }
+    const tv = Object.values(LIVE.videos || {}).filter(x => x.author === "vandq96" && x.views != null).map(x => x.views);
+    if (tv.length) st.topViews = fmtN(Math.max(...tv));
     $("#tt-box").innerHTML = `<h3><span class="dot-tt">♪</span>TikTok @vandq96</h3><p>Video ngắn về kinh nghiệm làm việc, học tập và chạy bộ.</p>
       <div class="stat-row"><div><b>${st.followers || ""}</b><span>người theo dõi</span></div><div><b>${st.likes || ""}</b><span>lượt thích</span></div><div><b>${st.topViews || ""}</b><span>video xem nhiều nhất</span></div></div>
       <blockquote class="tiktok-embed" cite="${S.tiktok}" data-unique-id="vandq96" data-embed-type="creator" style="max-width:780px;min-width:288px"><section><a target="_blank" href="${S.tiktok}">@vandq96</a></section></blockquote>`;
