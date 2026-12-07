@@ -54,6 +54,8 @@ def main():
             o["views"] = int(st.get("playCount", 0)); o["likes"] = int(st.get("diggCount", 0)); o["comments"] = int(st.get("commentCount", 0))
             o["date"] = datetime.datetime.utcfromtimestamp(int(it.get("createTime", 0))).strftime("%Y-%m-%d")
             if it.get("desc"): o["title"] = it["desc"].strip()
+            au = (it.get("author") or {}).get("uniqueId") if isinstance(it.get("author"), dict) else it.get("author")
+            if au: o["author"] = au
             print("ok", vid, o.get("views"))
         except Exception as e:
             print("stats fail", vid, repr(e)[:120])
