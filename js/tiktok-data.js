@@ -12,23 +12,23 @@ const TIKTOK_LIVE = {
   "7716206241965411604": {
    "author": "vanrunn",
    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 93,
-   "likes": 2,
+   "views": 107,
+   "likes": 4,
    "comments": 0,
    "date": "2026-12-06"
   },
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 60100,
-   "likes": 1143,
+   "views": 60300,
+   "likes": 1154,
    "comments": 141,
    "date": "2026-11-22"
   },
   "7706851282635590920": {
    "author": "vandq96",
    "title": "PR 10km - 49:40s 🤫 #chaybo #marathon #longrun #kyluat #nentang",
-   "views": 302,
+   "views": 303,
    "likes": 15,
    "comments": 2,
    "date": "2026-11-11"
@@ -69,14 +69,14 @@ const TIKTOK_LIVE = {
  "channels": {
   "vandq96": {
    "followers": 1320,
-   "likes": 18551,
+   "likes": 18577,
    "videos": 285
   },
   "vanrunn": {
    "followers": 96,
-   "likes": 522,
+   "likes": 524,
    "videos": 7
   }
  },
- "updated": "2026-12-07T03:20Z"
+ "updated": "2026-12-07T07:44Z"
 };
