@@ -27,6 +27,7 @@ const PROFILE = {
 const SOCIAL = {
   facebookPage: "https://www.facebook.com/vandq96",
   tiktok: "https://www.tiktok.com/@vandq96",
+  tiktokRun: "https://www.tiktok.com/@vanrunn",
   tiktokStats: { followers: "1.2K+", likes: "16.8K+", topViews: "130K+" },
   /* Bài FB / video TikTok nổi bật: dán link bài viết hoặc link video */
   featured: [

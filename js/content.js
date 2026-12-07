@@ -79,29 +79,41 @@ const VIDEOS = [
 /* Hành trình chạy bộ */
 const RUN_STATS = [
   {
+    "v": "1:56:09",
+    "l": "Bán marathon 21 km – sub 2 (06/12/2026)"
+  },
+  {
     "v": "49:40",
     "l": "Kỷ lục cá nhân 10 km"
   },
   {
+    "v": "53:36",
+    "l": "10 km giải DeepC Run Royale (29/11/2026)"
+  },
+  {
     "v": "150 km",
     "l": "Mục tiêu mỗi tháng"
-  },
-  {
-    "v": "2:09:55",
-    "l": "21 km đầu tiên (25/10/2026)"
-  },
-  {
-    "v": "Sub 2",
-    "l": "Mục tiêu bán marathon tiếp theo"
   }
 ];
 
 const RUN_MILESTONES = [
   {
-    "when": "Tiếp theo",
-    "title": "Bán marathon 21 km dưới 2 giờ",
-    "text": "Mục tiêu tiếp theo: duy trì 150 km mỗi tháng và hoàn thành 21 km dưới 2 giờ.",
+    "when": "27/12/2026",
+    "title": "Bán marathon VM Hải Phòng – mục tiêu sub 2",
+    "text": "Giải bán marathon chính thức đầu tiên: hoàn thành 21 km dưới 2 giờ (pace mục tiêu 5:41/km) – sau khi đã chạm sub 2 trong buổi long run.",
     "post": ""
+  },
+  {
+    "when": "06/12/2026",
+    "title": "21 km sub 2 – 1:56:09",
+    "text": "Buổi long run 21,12 km, pace trung bình 5:30, chạy nhanh dần về cuối (negative split). Nhanh hơn gần 14 phút so với lần đầu chạy 21 km.",
+    "post": "hm-sub-2-dau-tien-long-run-1-56-09"
+  },
+  {
+    "when": "29/11/2026",
+    "title": "DeepC Run Royale 10 km – 53:36",
+    "text": "Hạng chung #113, top 20%. Nhanh hơn hơn 6 phút so với giải chạy đầu tiên một tháng trước.",
+    "post": "deepc-run-royale-2026-10km-53-36"
   },
   {
     "when": "11/11/2026",

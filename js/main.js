@@ -52,6 +52,7 @@
         ${P.email ? `<li><a href="mailto:${esc(P.email)}">✉️ ${esc(P.email)}</a></li>` : ""}
         ${S.facebookPage ? `<li><a href="${S.facebookPage}" target="_blank" rel="noopener">Facebook</a></li>` : ""}
         ${S.tiktok ? `<li><a href="${S.tiktok}" target="_blank" rel="noopener">${esc(SI.tiktokLabel || "TikTok @vandq96")}</a></li>` : ""}
+        ${S.tiktokRun ? `<li><a href="${S.tiktokRun}" target="_blank" rel="noopener">TikTok chạy bộ @${esc(S.tiktokRun.split("@").pop())}</a></li>` : ""}
         <li>📍 ${esc(P.area || "Hải Phòng")}</li></ul></div>
     </div>
     <div class="container copy">© ${new Date().getFullYear()} ${esc(P.name)} · ${esc(SI.copyright ?? (P.area || "Hải Phòng"))}</div>`;
@@ -193,7 +194,18 @@
     $("#fb-box").innerHTML = `<h3><span class="dot-fb">f</span>Trang Facebook</h3><p>Bài viết mới nhất từ trang của tôi.</p>
       <iframe title="Trang Facebook" height="560" loading="lazy" scrolling="no" allow="encrypted-media"
         src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(S.facebookPage)}&tabs=timeline&width=500&height=560&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&locale=vi_VN"></iframe>`;
+    if ($("#tt-run-box")) { if (S.tiktokRun) $("#tt-run-box").innerHTML = ttRunBox(); else $("#tt-run-box").remove(); }
     const s = document.createElement("script"); s.src = "https://www.tiktok.com/embed.js"; s.async = true; document.body.appendChild(s);
+  }
+  function ttRunBox() {
+    const u = S.tiktokRun, id = u.split("@").pop().replace(/[/?].*$/, "");
+    return `<h3><span class="dot-tt">♪</span>TikTok chạy bộ @${esc(id)}</h3><p>Kênh riêng cho niềm vui chạy bộ: buổi tập, long run, giải chạy.</p>
+      <a class="btn btn-primary btn-sm" href="${u}" target="_blank" rel="noopener" style="margin-bottom:12px">Theo dõi @${esc(id)} ↗</a>
+      <blockquote class="tiktok-embed" cite="${u}" data-unique-id="${esc(id)}" data-embed-type="creator" style="max-width:780px;min-width:288px"><section><a target="_blank" href="${u}">@${esc(id)}</a></section></blockquote>`;
+  }
+  if (page === "run" && $("#tt-run")) {
+    if (S.tiktokRun) { $("#tt-run").innerHTML = `<div class="social-box">${ttRunBox()}</div>`; const s2 = document.createElement("script"); s2.src = "https://www.tiktok.com/embed.js"; s2.async = true; document.body.appendChild(s2); }
+    else $("#tt-run").closest("section").remove();
   }
 
   /* ---------- Chạy bộ ---------- */
