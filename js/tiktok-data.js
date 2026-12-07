@@ -1,2 +1,82 @@
 /* Tự động cập nhật từ TikTok (GitHub Actions) – không sửa tay */
-const TIKTOK_LIVE = {"videos": {}, "channels": {}};
+const TIKTOK_LIVE = {
+ "videos": {
+  "7601400343624240402": {
+   "author": null,
+   "title": "Nghỉ việc sau 9 năm khó hơn tôi nghĩ #nghiviec #countdown #hanhtrinhmo #diemrecuocsong #tamtrangdilam",
+   "views": 131400,
+   "likes": 1991,
+   "comments": 359,
+   "date": "2026-01-31"
+  },
+  "7716206241965411604": {
+   "author": null,
+   "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
+   "views": 92,
+   "likes": 2,
+   "comments": 0,
+   "date": "2026-12-06"
+  },
+  "7710803177699872007": {
+   "author": null,
+   "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
+   "views": 60100,
+   "likes": 1143,
+   "comments": 141,
+   "date": "2026-11-22"
+  },
+  "7706851282635590920": {
+   "author": null,
+   "title": "PR 10km - 49:40s 🤫 #chaybo #marathon #longrun #kyluat #nentang",
+   "views": 302,
+   "likes": 15,
+   "comments": 2,
+   "date": "2026-11-11"
+  },
+  "7709839953856826642": {
+   "author": null,
+   "title": "Việc học có thực sự còn giá trị ? Cần có cái nhìn đúng hơn về việc học và cơ hội trong tương lai #learn #nentang #hoctap #kynang",
+   "views": 714,
+   "likes": 23,
+   "comments": 0,
+   "date": "2026-11-19"
+  },
+  "7708926537755528455": {
+   "author": null,
+   "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
+   "views": 587,
+   "likes": 19,
+   "comments": 0,
+   "date": "2026-11-17"
+  },
+  "7711712204197760308": {
+   "author": null,
+   "title": "P10 : 30 tuổi, mình được trọng dụng. 40 tuổi, lớp lãnh đạo trẻ lên, họ nhìn mình rất khác. Không phải mình kém đi, mà vì mình đứng yên quá lâu. #congnghiep #daihoc #nentang #kynang #cohoi",
+   "views": 12400,
+   "likes": 225,
+   "comments": 33,
+   "date": "2026-11-24"
+  },
+  "7707844987957923090": {
+   "author": null,
+   "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
+   "views": 17000,
+   "likes": 261,
+   "comments": 41,
+   "date": "2026-11-14"
+  }
+ },
+ "channels": {
+  "vandq96": {
+   "followers": 1320,
+   "likes": 18551,
+   "videos": 285
+  },
+  "vanrunn": {
+   "followers": 96,
+   "likes": 522,
+   "videos": 7
+  }
+ },
+ "updated": "2026-12-07T03:16Z"
+};
