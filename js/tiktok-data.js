@@ -12,16 +12,16 @@ const TIKTOK_LIVE = {
   "7716206241965411604": {
    "author": "vanrunn",
    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 107,
-   "likes": 4,
+   "views": 123,
+   "likes": 5,
    "comments": 0,
    "date": "2026-12-06"
   },
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 60300,
-   "likes": 1154,
+   "views": 60500,
+   "likes": 1159,
    "comments": 141,
    "date": "2026-11-22"
   },
@@ -44,7 +44,7 @@ const TIKTOK_LIVE = {
   "7708926537755528455": {
    "author": "vandq96",
    "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
-   "views": 587,
+   "views": 588,
    "likes": 19,
    "comments": 0,
    "date": "2026-11-17"
@@ -52,16 +52,16 @@ const TIKTOK_LIVE = {
   "7711712204197760308": {
    "author": "vandq96",
    "title": "P10 : 30 tuổi, mình được trọng dụng. 40 tuổi, lớp lãnh đạo trẻ lên, họ nhìn mình rất khác. Không phải mình kém đi, mà vì mình đứng yên quá lâu. #congnghiep #daihoc #nentang #kynang #cohoi",
-   "views": 12400,
-   "likes": 225,
+   "views": 12500,
+   "likes": 226,
    "comments": 33,
    "date": "2026-11-24"
   },
   "7707844987957923090": {
    "author": "vandq96",
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
-   "views": 17000,
-   "likes": 261,
+   "views": 17100,
+   "likes": 262,
    "comments": 41,
    "date": "2026-11-14"
   }
@@ -69,14 +69,14 @@ const TIKTOK_LIVE = {
  "channels": {
   "vandq96": {
    "followers": 1320,
-   "likes": 18577,
+   "likes": 18597,
    "videos": 285
   },
   "vanrunn": {
    "followers": 96,
-   "likes": 524,
+   "likes": 525,
    "videos": 7
   }
  },
- "updated": "2026-12-07T07:44Z"
+ "updated": "2026-12-07T13:30Z"
 };
