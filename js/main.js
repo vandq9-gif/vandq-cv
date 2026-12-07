@@ -126,6 +126,16 @@
       <div class="vbar"><a href="${card.href}" target="_blank" rel="noopener">TikTok ↗</a><button type="button" aria-label="Đóng video">✕</button></div>`;
     $("button", box).onclick = () => box.replaceWith(card);
     card.replaceWith(box);
+    // bật tiếng: trình duyệt hay tự tắt tiếng khi tự phát, nên gửi lệnh bật tiếng cho trình phát TikTok
+    const fr = $("iframe", box);
+    const send = t => { try { fr.contentWindow.postMessage({ type: t, "x-tiktok-player": true }, "*"); } catch (e) {} };
+    const onMsg = e => {
+      if (e.source !== fr.contentWindow) return;
+      let d = e.data; if (typeof d === "string") { try { d = JSON.parse(d); } catch (x) { return; } }
+      if (d && d.type === "onPlayerReady") { send("unMute"); send("play"); }
+    };
+    addEventListener("message", onMsg);
+    fr.addEventListener("load", () => setTimeout(() => { send("unMute"); }, 800));
   }
 
   /* ---------- Avatar ---------- */
