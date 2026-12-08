@@ -1,6 +1,19 @@
 /* Danh sách bài viết */
 const POSTS = [
   {
+    "slug": "31-tuoi-bia-hong-chua-co-bia-do-se-khong-thieu",
+    "title": "31 tuổi: bìa hồng thì chưa có, nhưng bìa đỏ thì sẽ không thiếu",
+    "date": "2026-12-08",
+    "desc": "Hôm nay tôi nhận Chứng chỉ Kế toán Doanh nghiệp. 31 tuổi, chưa có sổ hồng, nhưng tôi đang có thêm từng cuốn bìa đỏ – những tấm bằng, chứng chỉ của một chặng đường học lại sau 9 năm trong nhà máy.",
+    "short": "31 tuổi chưa có sổ hồng, nhưng đang có thêm từng cuốn bìa đỏ: hôm nay tôi nhận Chứng chỉ Kế toán Doanh nghiệp.",
+    "cat": "Học tập",
+    "emoji": "📚",
+    "color": "#7c3aed",
+    "key": "hoc-tap",
+    "img": "images/posts/bia-do/cover.jpg",
+    "read": 4
+  },
+  {
     "slug": "hm-sub-2-dau-tien-long-run-1-56-09",
     "title": "HM sub 2 đầu tiên: 21 km trong 1:56:09 ở buổi long run",
     "date": "2026-12-07",
