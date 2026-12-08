@@ -60,7 +60,7 @@ const SITE = {
   tiktokLabel: "TikTok @vandq96",
   copyright: "Hải Phòng",
   openWork: {
-    on: true,
+    on: false,
     title: "Đang tìm kiếm cơ hội công việc mới",
     text: "9 năm sản xuất tại LG Display VH, kinh nghiệm Trợ lý Giám đốc về dự án, nhân sự, tài chính và 2 chứng chỉ kế toán năm 2026. Tôi sẵn sàng trao đổi với quý nhà tuyển dụng về các vị trí:",
     roles: ["Quản lý / Giám sát sản xuất", "Trợ lý Giám đốc · Quản lý dự án", "Kế toán tổng hợp / nội bộ", "Hành chính – nhân sự"]
