@@ -12,7 +12,7 @@ const TIKTOK_LIVE = {
   "7716206241965411604": {
    "author": "vanrunn",
    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 133,
+   "views": 138,
    "likes": 5,
    "comments": 0,
    "date": "2026-12-06"
@@ -20,9 +20,9 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 60800,
-   "likes": 1166,
-   "comments": 141,
+   "views": 61000,
+   "likes": 1170,
+   "comments": 142,
    "date": "2026-11-22"
   },
   "7706851282635590920": {
@@ -36,7 +36,7 @@ const TIKTOK_LIVE = {
   "7709839953856826642": {
    "author": "vandq96",
    "title": "Việc học có thực sự còn giá trị ? Cần có cái nhìn đúng hơn về việc học và cơ hội trong tương lai #learn #nentang #hoctap #kynang",
-   "views": 715,
+   "views": 717,
    "likes": 23,
    "comments": 0,
    "date": "2026-11-19"
@@ -44,7 +44,7 @@ const TIKTOK_LIVE = {
   "7708926537755528455": {
    "author": "vandq96",
    "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
-   "views": 589,
+   "views": 591,
    "likes": 19,
    "comments": 0,
    "date": "2026-11-17"
@@ -60,23 +60,23 @@ const TIKTOK_LIVE = {
   "7707844987957923090": {
    "author": "vandq96",
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
-   "views": 17200,
-   "likes": 264,
-   "comments": 41,
+   "views": 17300,
+   "likes": 266,
+   "comments": 43,
    "date": "2026-11-14"
   }
  },
  "channels": {
   "vandq96": {
-   "followers": 1322,
-   "likes": 18625,
+   "followers": 1323,
+   "likes": 18639,
    "videos": 285
   },
   "vanrunn": {
-   "followers": 96,
+   "followers": 97,
    "likes": 525,
    "videos": 7
   }
  },
- "updated": "2026-12-08T01:24Z"
+ "updated": "2026-12-08T07:28Z"
 };
