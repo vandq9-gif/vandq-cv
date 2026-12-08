@@ -172,6 +172,20 @@
     const live = PJ.filter(x => x.status === "Đang dùng thực tế").length;
     $("#pj-stats").innerHTML = [[PJ.length, "ứng dụng tự xây"], [live, "đang dùng thực tế"], ["1 người", "tự thiết kế & vận hành"], ["100%", "bắt đầu từ việc thật"]].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
   }
+  /* Khối "Đang tìm kiếm cơ hội công việc" (sửa trong /admin → Menu & chân trang → openWork) */
+  $$("#open-work").forEach(el => {
+    const OW = (typeof SITE !== "undefined" && SITE.openWork) || null;
+    if (!OW || !OW.on) { el.remove(); return; }
+    const z = P.zalo ? String(P.zalo).replace(/\D/g, "") : "";
+    const subj = encodeURIComponent("Lời mời công việc cho anh " + (P.name || ""));
+    el.innerHTML = `<div class="otw-box reveal"><div class="otw-l"><span class="otw-dot" aria-hidden="true"></span><div>
+        <h3>${esc(OW.title || "")}</h3><p>${esc(OW.text || "")}</p>
+        <div class="otw-roles">${(OW.roles || []).map(r => `<span>${esc(r)}</span>`).join("")}</div></div></div>
+      <div class="otw-a">${page === "contact" ? "" : `<a class="btn btn-primary" href="${root}lien-he.html">Gửi lời mời công việc</a>`}
+        ${P.email ? `<a class="btn btn-line" href="mailto:${esc(P.email)}?subject=${subj}">✉️ Email</a>` : ""}
+        ${z ? `<a class="btn btn-line" href="https://zalo.me/${z}" target="_blank" rel="noopener">💬 Zalo</a>` : ""}
+        <a class="btn btn-line" href="${root}ho-so.html">📄 Xem / in CV</a></div></div>`;
+  });
   if (page === "home" && $("#home-projects")) $("#home-projects").innerHTML = PJ.slice(0, 3).map(x => pjCard(x, true)).join("");
   /* Khóa mật khẩu bản demo (cấu hình trong /admin) */
   if ($$(".pj").length) fetch(root + "du-an/pass.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(c => {

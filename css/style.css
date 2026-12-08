@@ -551,3 +551,13 @@ img.brand-mark{object-fit:cover;background:#000;padding:0}
 .vcard .vbar a,.vcard .vbar button{border:0;background:rgba(0,0,0,.62);color:#fff;font:600 .75rem/1 inherit;padding:7px 10px;border-radius:999px;cursor:pointer;text-decoration:none}
 .vcard.playing::after{display:none}
 .vcard.playing iframe{z-index:2}
+/* Khối đang tìm kiếm cơ hội công việc */
+.otw{margin-top:28px}
+.otw-box{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--accent);border-radius:22px;padding:22px 24px;box-shadow:var(--shadow)}
+.otw-l{display:flex;gap:14px;align-items:flex-start;flex:1 1 460px}
+.otw-dot{flex:0 0 14px;height:14px;border-radius:50%;background:var(--accent);margin-top:6px;box-shadow:0 0 0 0 rgba(16,185,129,.55);animation:otwPulse 2s infinite}
+@keyframes otwPulse{70%{box-shadow:0 0 0 12px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.otw-box h3{font-size:1.2rem;margin-bottom:4px}.otw-box p{color:var(--muted);margin:0 0 10px}
+.otw-roles{display:flex;flex-wrap:wrap;gap:8px}.otw-roles span{background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:.85rem;padding:5px 12px;border-radius:999px}
+.otw-a{display:flex;flex-wrap:wrap;gap:8px}
+@media print{.otw{display:none}}

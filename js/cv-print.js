@@ -45,7 +45,7 @@ const CV_PRINT = {
       "name": "Quản lý / Giám sát sản xuất",
       "note": "Tổ trưởng, giám sát, trưởng ca, quản lý dây chuyền sản xuất",
       "position": "Quản lý / Giám sát sản xuất",
-      "summary": "9 năm làm việc trong môi trường sản xuất công nghiệp tự động hóa của doanh nghiệp Hàn Quốc, đi từ công nhân chuyền đến tổ trưởng sản xuất. Có kinh nghiệm quản lý đội nhóm, điều phối kế hoạch, kiểm soát chất lượng và cải tiến năng suất (giảm 10% tact time, giảm tỷ lệ lỗi từ 10% xuống 4%). Hiện là Trợ lý Giám đốc, phụ trách quản lý dự án gia công block tàu thủy.",
+      "summary": "9 năm làm việc trong môi trường sản xuất công nghiệp tự động hóa của doanh nghiệp Hàn Quốc, đi từ công nhân chuyền đến tổ trưởng sản xuất. Có kinh nghiệm quản lý đội nhóm, điều phối kế hoạch, kiểm soát chất lượng và cải tiến năng suất (giảm 10% tact time, giảm tỷ lệ lỗi từ 10% xuống 4%). Có thêm kinh nghiệm Trợ lý Giám đốc, quản lý dự án gia công block tàu thủy.",
       "highlights": [
         {
           "v": "9 năm",
@@ -89,7 +89,7 @@ const CV_PRINT = {
         {
           "role": "Trợ lý Giám đốc",
           "org": "Công ty TNHH MB VH · Hải Phòng",
-          "time": "2026 – nay",
+          "time": "2026",
           "bullets": [
             "Quản lý dự án gia công lắp ráp block tàu thủy: phối hợp đơn vị hàn đến nghiệm thu, bàn giao; theo dõi khối lượng, đơn giá, chi phí và tiến độ.",
             "Tự xây dựng ứng dụng quản lý nội bộ (HR Portal, Project Block) thay cho Excel và giấy tờ."
@@ -110,7 +110,7 @@ const CV_PRINT = {
       "name": "Trợ lý Giám đốc / Quản lý dự án",
       "note": "Trợ lý điều hành, điều phối dự án, quản lý vận hành doanh nghiệp",
       "position": "Trợ lý Giám đốc · Quản lý dự án",
-      "summary": "Trợ lý Giám đốc tại doanh nghiệp gia công block tàu thủy, phụ trách đồng thời quản lý dự án, hành chính nhân sự và kế toán tài chính. Nền tảng 9 năm sản xuất tại LG Display VH (tổ trưởng sản xuất), quen làm việc với kế hoạch, số liệu và đội nhóm. Chủ động số hóa công việc bằng các ứng dụng quản lý tự xây dựng.",
+      "summary": "Kinh nghiệm Trợ lý Giám đốc tại doanh nghiệp gia công block tàu thủy, phụ trách đồng thời quản lý dự án, hành chính nhân sự và kế toán tài chính. Nền tảng 9 năm sản xuất tại LG Display VH (tổ trưởng sản xuất), quen làm việc với kế hoạch, số liệu và đội nhóm. Chủ động số hóa công việc bằng các ứng dụng quản lý tự xây dựng.",
       "highlights": [
         {
           "v": "3 mảng",
@@ -133,7 +133,7 @@ const CV_PRINT = {
         {
           "role": "Trợ lý Giám đốc",
           "org": "Công ty TNHH MB VH · Hải Phòng",
-          "time": "2026 – nay",
+          "time": "2026",
           "bullets": [
             "Quản lý dự án gia công lắp ráp block tàu thủy: phối hợp đơn vị hàn đến nghiệm thu, bàn giao; theo dõi khối lượng, đơn giá, chi phí và tiến độ từng block.",
             "Hành chính – nhân sự: tuyển dụng, chấm công, hợp đồng lao động, BHXH và chính sách người lao động.",
@@ -173,7 +173,7 @@ const CV_PRINT = {
       "name": "Kế toán tổng hợp / nội bộ",
       "note": "Kế toán tổng hợp, kế toán nội bộ, kế toán thuế cho doanh nghiệp vừa và nhỏ",
       "position": "Kế toán tổng hợp",
-      "summary": "Đang trực tiếp làm kế toán – tài chính cho Công ty TNHH MB VH: sổ sách, hóa đơn điện tử, kê khai thuế, tính lương và theo dõi dòng tiền. Hoàn thành Chứng chỉ Kế toán Tổng hợp (NEU) và Chứng chỉ Kế toán Doanh nghiệp năm 2026, đang học Cử nhân Quản trị Kinh doanh. 9 năm sản xuất giúp tôi hiểu chi phí phát sinh từ thực tế vận hành.",
+      "summary": "Có kinh nghiệm trực tiếp làm kế toán – tài chính tại Công ty TNHH MB VH: sổ sách, hóa đơn điện tử, kê khai thuế, tính lương và theo dõi dòng tiền. Hoàn thành Chứng chỉ Kế toán Tổng hợp (NEU) và Chứng chỉ Kế toán Doanh nghiệp năm 2026, đang học Cử nhân Quản trị Kinh doanh. 9 năm sản xuất giúp tôi hiểu chi phí phát sinh từ thực tế vận hành.",
       "highlights": [
         {
           "v": "2",
@@ -196,7 +196,7 @@ const CV_PRINT = {
         {
           "role": "Trợ lý Giám đốc – phụ trách kế toán tài chính",
           "org": "Công ty TNHH MB VH · Hải Phòng",
-          "time": "2026 – nay",
+          "time": "2026",
           "bullets": [
             "Ghi chép sổ sách, quản lý hóa đơn điện tử đầu vào – đầu ra, kê khai thuế.",
             "Tính lương, BHXH cho người lao động; theo dõi dòng tiền của công ty.",
@@ -228,7 +228,7 @@ const CV_PRINT = {
       "name": "Hành chính – nhân sự",
       "note": "Chuyên viên/ phụ trách HCNS, C&B, quản lý nhân sự sản xuất",
       "position": "Hành chính – Nhân sự",
-      "summary": "Phụ trách hành chính – nhân sự tại Công ty TNHH MB VH: tuyển dụng, chấm công, hợp đồng lao động, BHXH và tiền lương. Có kinh nghiệm cung ứng, quản lý nhân sự sản xuất cho dự án đóng tàu và 9 năm trực tiếp quản lý đội nhóm sản xuất tại LG Display VH. Tự xây dựng HR Portal để quản lý hồ sơ, chấm công, lương.",
+      "summary": "Có kinh nghiệm phụ trách hành chính – nhân sự tại Công ty TNHH MB VH: tuyển dụng, chấm công, hợp đồng lao động, BHXH và tiền lương. Có kinh nghiệm cung ứng, quản lý nhân sự sản xuất cho dự án đóng tàu và 9 năm trực tiếp quản lý đội nhóm sản xuất tại LG Display VH. Tự xây dựng HR Portal để quản lý hồ sơ, chấm công, lương.",
       "highlights": [
         {
           "v": "9 năm",
@@ -251,7 +251,7 @@ const CV_PRINT = {
         {
           "role": "Trợ lý Giám đốc – phụ trách HCNS",
           "org": "Công ty TNHH MB VH · Hải Phòng",
-          "time": "2026 – nay",
+          "time": "2026",
           "bullets": [
             "Tuyển dụng, chấm công, soạn và quản lý hợp đồng lao động.",
             "Kê khai BHXH, tính lương, áp dụng chính sách cho người lao động.",
