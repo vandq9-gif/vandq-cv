@@ -1080,13 +1080,13 @@ function setupFrame(fr) {
       const tg = pageFromHref(a.getAttribute("href"));
       if (tg && !e.target.closest("[contenteditable]")) { e.stopPropagation(); gotoPage(tg); return; }
       linkPanel(a);
-    } else renderSide();
+    } else { const t = e.target.closest("[data-ed][contenteditable]"); if (t) textPanel(t); else renderSide(); }
   }, true);
   F.addEventListener("submit", e => e.preventDefault(), true);
   F.addEventListener("input", () => { EDITOR.dirty = true; });
   // thanh công cụ khối
   const bar = F.createElement("div"); bar.id = "__blk";
-  bar.innerHTML = `<span>Khối</span><button data-o="up" title="Đưa lên">↑</button><button data-o="dn" title="Đưa xuống">↓</button><button data-o="hide" title="Ẩn / hiện">👁</button><button data-o="dup" title="Nhân bản">⧉</button><button data-o="add" title="Thêm khối mới bên dưới">＋</button><button data-o="rm" title="Xóa khối">✕</button>`;
+  bar.innerHTML = `<span>Khối</span><button data-o="up" title="Đưa lên">↑</button><button data-o="dn" title="Đưa xuống">↓</button><button data-o="hide" title="Ẩn / hiện">👁</button><button data-o="dup" title="Nhân bản">⧉</button><button data-o="cfg" title="Kích thước, cỡ chữ, ảnh bìa">⚙ Cỡ</button><button data-o="add" title="Thêm khối mới bên dưới">＋</button><button data-o="rm" title="Xóa khối">✕</button>`;
   F.body.appendChild(bar);
   let curB = null;
   F.addEventListener("mouseover", e => {
@@ -1096,7 +1096,7 @@ function setupFrame(fr) {
     curB = b; if (!b) { bar.style.display = "none"; return; }
     b.classList.add("__hov");
     const r = b.getBoundingClientRect(), win = F.defaultView;
-    bar.style.display = "flex"; bar.style.top = (r.top + win.scrollY + 6) + "px"; bar.style.left = Math.max(6, r.right + win.scrollX - 260) + "px";
+    bar.style.display = "flex"; bar.style.top = (r.top + win.scrollY + 6) + "px"; bar.style.left = Math.max(6, r.right + win.scrollX - 330) + "px";
     $("[data-o=hide]", bar).textContent = b.hasAttribute("data-an") ? "👁 Hiện" : "👁";
   });
   bar.addEventListener("click", e => { const o = e.target.closest("button"); if (!o || !curB) return; e.preventDefault(); e.stopPropagation(); blockOp(o.dataset.o, curB); bar.style.display = "none"; curB.classList.remove("__hov"); curB = null; });
@@ -1142,6 +1142,7 @@ async function blockOp(op, fB) {
   if (op === "dup") { flushEdits(); const sc = sB.cloneNode(true), fc = fB.cloneNode(true); fc.classList.remove("__hov"); sB.after(sc); fB.after(fc); reindex(sc, fc); }
   if (op === "rm") { if (!await uiConfirm("Xóa khối này khỏi trang? (Nếu chỉ muốn tạm giấu, dùng 👁 Ẩn)")) return; sB.remove(); fB.remove(); }
   if (op === "add") return addBlockPanel(fB);
+  if (op === "cfg") return blockPanel(fB);
   EDITOR.dirty = true;
 }
 function addBlockPanel(fB) {
@@ -1191,8 +1192,9 @@ function savePage() {
 function renderSide() {
   EDITOR.curLink = null;
   const side = $("#edside"), S = EDITOR.S; if (!side || !S) return;
+  delete side.dataset.tp;
   const desc = S.querySelector('meta[name="description"]');
-  side.innerHTML = `<h4>Cách sửa</h4><p class="hint">• Bấm vào chữ có viền xanh để sửa.<br>• Bấm vào ảnh để thay ảnh.<br>• Rê chuột lên một khối để đổi thứ tự, ẩn, nhân bản, thêm, xóa.<br>• Bấm vào menu hoặc nút dẫn tới trang khác để chuyển sang sửa trang đó.<br>• Danh sách bài viết, video, dự án, tên, số điện thoại… sửa ở các mục bên trái.<br>• Xong bấm <b>💾 Lưu thay đổi</b> (hoặc Ctrl+S).</p>
+  side.innerHTML = `<h4>Cách sửa</h4><p class="hint">• Bấm vào chữ có viền xanh để sửa.<br>• Bấm vào ảnh để thay ảnh.<br>• Rê chuột lên một khối để đổi thứ tự, ẩn, nhân bản, thêm, xóa.<br>• Nút <b>⚙ Cỡ</b> trên thanh khối: chỉnh khoảng trống, chiều cao, cỡ chữ cả khối và <b>ảnh bìa đầu trang</b>.<br>• Bấm vào một dòng chữ: chỉnh cỡ chữ, màu, căn lề ở khung này.<br>• Bấm vào menu hoặc nút dẫn tới trang khác để chuyển sang sửa trang đó.<br>• Danh sách bài viết, video, dự án, tên, số điện thoại… sửa ở các mục bên trái.<br>• Xong bấm <b>💾 Lưu thay đổi</b> (hoặc Ctrl+S).</p>
     <h4>Thông tin trang (Google, Facebook)</h4>
     <div class="lab">Tiêu đề trang</div><input type="text" id="ps-t">
     <div class="lab">Mô tả</div><textarea id="ps-d" rows="4"></textarea>
@@ -1254,6 +1256,93 @@ function imagePanel(fi) {
   $("#im-ok", side).onclick = () => apply($("#im-p", side).value.trim());
   $("#im-rm", side).onclick = async () => { if (!await uiConfirm("Xóa ảnh khỏi trang?")) return; if (inRich) { const fig = fi.closest("figure"); (fig && inRich.contains(fig) ? fig : fi).remove(); } else { fi.remove(); if (si) si.remove(); } EDITOR.dirty = true; renderSide(); };
   $("#im-x", side).onclick = renderSide;
+}
+/* ---------- Cỡ khối, cỡ chữ, ảnh bìa ---------- */
+const padTarget = el => el.matches(".hero-inner") ? el : el.querySelector(":scope > .hero-inner") || (el.matches(".page-hero") ? el.querySelector(":scope > .container") : null) || el;
+function rangeRow(id, label, min, max, step, unit, val, hint) {
+  return `<div class="lab">${label}</div><div class="row" style="gap:8px;align-items:center"><input type="range" id="${id}-r" min="${min}" max="${max}" step="${step}" value="${val === "" ? min : val}" style="flex:1"><input type="number" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" placeholder="—" style="width:78px"><span class="hint">${unit}</span></div>${hint ? `<p class="hint">${hint}</p>` : ""}`;
+}
+function bindRange(side, id, cb) {
+  const n = $("#" + id, side), r = $("#" + id + "-r", side);
+  r.oninput = () => { n.value = r.value; cb(r.value); };
+  n.oninput = () => { if (n.value !== "") r.value = n.value; cb(n.value); };
+}
+async function blockPanel(fB) {
+  const [sB] = pair("data-blk", fB.dataset.blk); if (!sB) return;
+  const sT = padTarget(sB), fT = padTarget(fB);
+  const px = (el, p) => { const v = el.style[p]; return v && v.endsWith("px") ? parseInt(v) : ""; };
+  const z = sB.style.zoom ? Math.round(parseFloat(sB.style.zoom) * 100) : "";
+  const isHome = sB.id === "hero", bgEl = sB.querySelector(":scope > .bg[data-bg]"), bgKey = bgEl && bgEl.dataset.bg;
+  const side = $("#edside");
+  side.innerHTML = `<h4>⚙ Kích thước & cỡ chữ của khối</h4>
+    <p class="hint">Kéo thanh trượt để xem ngay. Để trống = như mặc định của web.</p>
+    ${rangeRow("bp-t", "Khoảng trống phía trên", 0, 240, 4, "px", px(sT, "paddingTop"))}
+    ${rangeRow("bp-b", "Khoảng trống phía dưới", 0, 240, 4, "px", px(sT, "paddingBottom"))}
+    ${rangeRow("bp-h", "Chiều cao tối thiểu", 0, 1000, 10, "px", px(sB, "minHeight"), "Dùng khi muốn khối cao hơn, ví dụ ảnh bìa lớn.")}
+    ${rangeRow("bp-z", "Cỡ chữ cả khối", 60, 150, 5, "%", z, "Phóng to / thu nhỏ toàn bộ chữ và nội dung trong khối. 100% = như cũ.")}
+    <div id="bp-cover"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sm" id="bp-reset">↺ Về mặc định</button><button class="btn sm" id="bp-x">Đóng</button></div>
+    <p class="hint" style="margin-top:8px">Xong bấm <b>Lưu thay đổi</b> rồi <b>🚀 Xuất bản</b>.</p>`;
+  const st = (els, prop, v) => { els.forEach(e => { e.style[prop] = v; if (!e.getAttribute("style")) e.removeAttribute("style"); }); EDITOR.dirty = true; };
+  bindRange(side, "bp-t", v => st([sT, fT], "paddingTop", v === "" ? "" : v + "px"));
+  bindRange(side, "bp-b", v => st([sT, fT], "paddingBottom", v === "" ? "" : v + "px"));
+  bindRange(side, "bp-h", v => st([sB, fB], "minHeight", v === "" || v == 0 ? "" : v + "px"));
+  bindRange(side, "bp-z", v => st([sB, fB], "zoom", v === "" || v == 100 ? "" : (v / 100).toString()));
+  $("#bp-x", side).onclick = renderSide;
+  $("#bp-reset", side).onclick = () => { st([sT, fT], "paddingTop", ""); st([sT, fT], "paddingBottom", ""); st([sB, fB], "minHeight", ""); st([sB, fB], "zoom", ""); blockPanel(fB); };
+  if (!isHome && !bgKey) return;
+  const d = await loadData("js/profile.js"), P = d.PROFILE;
+  const box = $("#bp-cover", side);
+  const fBg = fB.querySelector(":scope > .bg") || fB.querySelector(".hero-bg");
+  const preview = u => { if (fBg) { fBg.style.backgroundImage = u ? `url("${imgUrl(u)}")` : ""; fBg.classList.add("show"); } };
+  const save = () => { stageData("js/profile.js", "Ảnh bìa đầu trang"); toast("Đã đổi ảnh bìa – nhớ bấm 🚀 Xuất bản."); };
+  if (bgKey) {
+    P.pageBg = P.pageBg || {};
+    const draw = () => {
+      const u = P.pageBg[bgKey] || "";
+      box.innerHTML = `<h4 style="margin-top:16px">🖼️ Ảnh bìa đầu trang</h4>${u ? `<img src="${esc(imgUrl(u))}" style="width:100%;border-radius:10px;border:1px solid #e3e1dc">` : `<p class="hint">Chưa có ảnh bìa (đang dùng nền tối).</p>`}
+        <div class="row" style="margin-top:8px"><button class="btn pri sm" id="cv-up">⬆ ${u ? "Thay ảnh bìa" : "Thêm ảnh bìa"}</button>${u ? `<button class="btn sm bad" id="cv-rm">Bỏ ảnh</button>` : ""}</div>`;
+      $("#cv-up", box).onclick = async () => { const p = await uploadImage("images/uploads"); if (!p) return; P.pageBg[bgKey] = p; preview(p); save(); draw(); };
+      const rm = $("#cv-rm", box); if (rm) rm.onclick = () => { delete P.pageBg[bgKey]; preview(""); save(); draw(); };
+    };
+    draw();
+  } else {
+    P.heroPhotos = P.heroPhotos || [];
+    const draw = () => {
+      box.innerHTML = `<h4 style="margin-top:16px">🖼️ Ảnh bìa trang chủ</h4><p class="hint">Nhiều ảnh thì web tự chuyển lần lượt. Ảnh đầu tiên hiện trước.</p>
+        <div id="hp-l"></div><button class="btn pri sm" id="hp-add" style="margin-top:8px">⬆ Thêm ảnh bìa</button>`;
+      const l = $("#hp-l", box);
+      P.heroPhotos.forEach((u, i) => {
+        const r = h(`<div class="row" style="gap:6px;align-items:center;margin-top:6px"><img src="${esc(imgUrl(u))}" style="width:90px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #e3e1dc"><span class="hint" style="flex:1;word-break:break-all">${esc(u.split("/").pop())}</span><button class="btn sm" data-k="up" title="Đưa lên">↑</button><button class="btn sm bad" data-k="rm" title="Bỏ">✕</button></div>`);
+        $("[data-k=up]", r).onclick = () => { if (!i) return; P.heroPhotos.splice(i - 1, 0, P.heroPhotos.splice(i, 1)[0]); preview(P.heroPhotos[0]); save(); draw(); };
+        $("[data-k=rm]", r).onclick = () => { P.heroPhotos.splice(i, 1); preview(P.heroPhotos[0] || ""); save(); draw(); };
+        l.appendChild(r);
+      });
+      $("#hp-add", box).onclick = async () => { const p = await uploadImage("images/uploads"); if (!p) return; P.heroPhotos.unshift(p); preview(p); save(); draw(); };
+    };
+    draw();
+  }
+}
+function textPanel(fe) {
+  const s = EDITOR.S.querySelector(`[data-ed="${fe.dataset.ed}"]`); if (!s) return renderSide();
+  const side = $("#edside"); if (side.dataset.tp === fe.dataset.ed && $("#tx-s", side)) return;
+  const cs = EDITOR.F.defaultView.getComputedStyle(fe);
+  const fs = s.style.fontSize && s.style.fontSize.endsWith("px") ? parseInt(s.style.fontSize) : "";
+  const col = s.style.color || "";
+  const toHex = c => { const m = (c || "").match(/\d+/g); return m && m.length >= 3 ? "#" + m.slice(0, 3).map(x => (+x).toString(16).padStart(2, "0")).join("") : (c && c[0] === "#" ? c : "#222222"); };
+  side.innerHTML = `<h4>🔤 Chữ đang chọn</h4><div class="hint">“${esc(fe.textContent.trim().slice(0, 60))}”</div>
+    ${rangeRow("tx-s", "Cỡ chữ", 10, 96, 1, "px", fs, "Cỡ hiện tại: " + Math.round(parseFloat(cs.fontSize)) + "px. Để trống = mặc định.")}
+    <div class="lab">Màu chữ</div><div class="row" style="gap:8px;align-items:center"><input type="color" id="tx-c" value="${toHex(col || cs.color)}"><label class="chk"><input type="checkbox" id="tx-cd" ${col ? "" : "checked"}> Màu mặc định</label></div>
+    <div class="lab">Căn chữ</div><div class="row" style="gap:6px"><button class="btn sm" data-al="">Mặc định</button><button class="btn sm" data-al="left">Trái</button><button class="btn sm" data-al="center">Giữa</button><button class="btn sm" data-al="right">Phải</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn sm" id="tx-reset">↺ Về mặc định</button><button class="btn sm" id="tx-x">Đóng</button></div>`;
+  side.dataset.tp = fe.dataset.ed;
+  const st = (prop, v) => { [s, fe].forEach(e => { e.style[prop] = v; if (!e.getAttribute("style")) e.removeAttribute("style"); }); EDITOR.dirty = true; };
+  bindRange(side, "tx-s", v => st("fontSize", v === "" ? "" : v + "px"));
+  $("#tx-c", side).oninput = e => { $("#tx-cd", side).checked = false; st("color", e.target.value); };
+  $("#tx-cd", side).onchange = e => st("color", e.target.checked ? "" : $("#tx-c", side).value);
+  $$("[data-al]", side).forEach(b => b.onclick = () => st("textAlign", b.dataset.al));
+  $("#tx-reset", side).onclick = () => { ["fontSize", "color", "textAlign"].forEach(p => st(p, "")); delete side.dataset.tp; textPanel(fe); };
+  $("#tx-x", side).onclick = () => { delete side.dataset.tp; renderSide(); };
 }
 function wireToolbar(ed) {
   const F = () => EDITOR.F;
