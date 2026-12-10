@@ -20,23 +20,23 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 61900,
-   "likes": 1194,
+   "views": 62100,
+   "likes": 1199,
    "comments": 143,
    "date": "2026-11-22"
   },
   "7706851282635590920": {
    "author": "vandq96",
    "title": "PR 10km - 49:40s 🤫 #chaybo #marathon #longrun #kyluat #nentang",
-   "views": 305,
-   "likes": 15,
+   "views": 0,
+   "likes": 0,
    "comments": 2,
    "date": "2026-11-11"
   },
   "7709839953856826642": {
    "author": "vandq96",
    "title": "Việc học có thực sự còn giá trị ? Cần có cái nhìn đúng hơn về việc học và cơ hội trong tương lai #learn #nentang #hoctap #kynang",
-   "views": 724,
+   "views": 725,
    "likes": 23,
    "comments": 0,
    "date": "2026-11-19"
@@ -44,7 +44,7 @@ const TIKTOK_LIVE = {
   "7708926537755528455": {
    "author": "vandq96",
    "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
-   "views": 593,
+   "views": 594,
    "likes": 19,
    "comments": 0,
    "date": "2026-11-17"
@@ -62,21 +62,21 @@ const TIKTOK_LIVE = {
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
    "views": 17700,
    "likes": 278,
-   "comments": 43,
+   "comments": 44,
    "date": "2026-11-14"
   }
  },
  "channels": {
   "vandq96": {
-   "followers": 1327,
-   "likes": 18727,
-   "videos": 285
+   "followers": 1328,
+   "likes": 18742,
+   "videos": 286
   },
   "vanrunn": {
    "followers": 98,
-   "likes": 547,
+   "likes": 550,
    "videos": 9
   }
  },
- "updated": "2026-12-09T19:10Z"
+ "updated": "2026-12-10T01:48Z"
 };
