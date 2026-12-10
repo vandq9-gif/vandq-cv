@@ -12,7 +12,7 @@ const TIKTOK_LIVE = {
   "7716206241965411604": {
    "author": "vanrunn",
    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 151,
+   "views": 152,
    "likes": 6,
    "comments": 0,
    "date": "2026-12-06"
@@ -28,7 +28,7 @@ const TIKTOK_LIVE = {
   "7706851282635590920": {
    "author": "vandq96",
    "title": "PR 10km - 49:40s 🤫 #chaybo #marathon #longrun #kyluat #nentang",
-   "views": 307,
+   "views": 308,
    "likes": 15,
    "comments": 2,
    "date": "2026-11-11"
@@ -36,7 +36,7 @@ const TIKTOK_LIVE = {
   "7709839953856826642": {
    "author": "vandq96",
    "title": "Việc học có thực sự còn giá trị ? Cần có cái nhìn đúng hơn về việc học và cơ hội trong tương lai #learn #nentang #hoctap #kynang",
-   "views": 730,
+   "views": 731,
    "likes": 23,
    "comments": 0,
    "date": "2026-11-19"
@@ -44,7 +44,7 @@ const TIKTOK_LIVE = {
   "7708926537755528455": {
    "author": "vandq96",
    "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
-   "views": 598,
+   "views": 599,
    "likes": 19,
    "comments": 0,
    "date": "2026-11-17"
@@ -61,15 +61,15 @@ const TIKTOK_LIVE = {
    "author": "vandq96",
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
    "views": 17800,
-   "likes": 280,
+   "likes": 281,
    "comments": 44,
    "date": "2026-11-14"
   }
  },
  "channels": {
   "vandq96": {
-   "followers": 1330,
-   "likes": 18768,
+   "followers": 1332,
+   "likes": 18789,
    "videos": 287
   },
   "vanrunn": {
@@ -78,5 +78,5 @@ const TIKTOK_LIVE = {
    "videos": 9
   }
  },
- "updated": "2026-12-10T13:55Z"
+ "updated": "2026-12-10T19:34Z"
 };
