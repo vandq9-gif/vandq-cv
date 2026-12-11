@@ -12,7 +12,7 @@ const TIKTOK_LIVE = {
   "7716206241965411604": {
    "author": "vanrunn",
    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 156,
+   "views": 157,
    "likes": 7,
    "comments": 0,
    "date": "2026-12-06"
@@ -20,9 +20,9 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 62700,
-   "likes": 1219,
-   "comments": 145,
+   "views": 62900,
+   "likes": 1222,
+   "comments": 146,
    "date": "2026-11-22"
   },
   "7706851282635590920": {
@@ -36,7 +36,7 @@ const TIKTOK_LIVE = {
   "7709839953856826642": {
    "author": "vandq96",
    "title": "Việc học có thực sự còn giá trị ? Cần có cái nhìn đúng hơn về việc học và cơ hội trong tương lai #learn #nentang #hoctap #kynang",
-   "views": 732,
+   "views": 733,
    "likes": 23,
    "comments": 0,
    "date": "2026-11-19"
@@ -53,7 +53,7 @@ const TIKTOK_LIVE = {
    "author": "vandq96",
    "title": "P10 : 30 tuổi, mình được trọng dụng. 40 tuổi, lớp lãnh đạo trẻ lên, họ nhìn mình rất khác. Không phải mình kém đi, mà vì mình đứng yên quá lâu. #congnghiep #daihoc #nentang #kynang #cohoi",
    "views": 13100,
-   "likes": 232,
+   "likes": 233,
    "comments": 33,
    "date": "2026-11-24"
   },
@@ -68,15 +68,15 @@ const TIKTOK_LIVE = {
  },
  "channels": {
   "vandq96": {
-   "followers": 1335,
-   "likes": 18829,
-   "videos": 288
+   "followers": 1334,
+   "likes": 18850,
+   "videos": 289
   },
   "vanrunn": {
    "followers": 98,
-   "likes": 558,
+   "likes": 559,
    "videos": 9
   }
  },
- "updated": "2026-12-11T13:47Z"
+ "updated": "2026-12-11T19:30Z"
 };
