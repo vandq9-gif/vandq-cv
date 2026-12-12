@@ -12,7 +12,7 @@ const TIKTOK_LIVE = {
   "7716206241965411604": {
    "author": "vanrunn",
    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 158,
+   "views": 160,
    "likes": 7,
    "comments": 0,
    "date": "2026-12-06"
@@ -20,8 +20,8 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 63300,
-   "likes": 1233,
+   "views": 63400,
+   "likes": 1237,
    "comments": 146,
    "date": "2026-11-22"
   },
@@ -44,8 +44,8 @@ const TIKTOK_LIVE = {
   "7708926537755528455": {
    "author": "vandq96",
    "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
-   "views": 600,
-   "likes": 19,
+   "views": 601,
+   "likes": 20,
    "comments": 0,
    "date": "2026-11-17"
   },
@@ -61,22 +61,22 @@ const TIKTOK_LIVE = {
    "author": "vandq96",
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
    "views": 18000,
-   "likes": 286,
-   "comments": 44,
+   "likes": 287,
+   "comments": 45,
    "date": "2026-11-14"
   }
  },
  "channels": {
   "vandq96": {
    "followers": 1334,
-   "likes": 18877,
+   "likes": 18885,
    "videos": 289
   },
   "vanrunn": {
-   "followers": 98,
+   "followers": 99,
    "likes": 564,
    "videos": 10
   }
  },
- "updated": "2026-12-12T13:26Z"
+ "updated": "2026-12-12T19:19Z"
 };
