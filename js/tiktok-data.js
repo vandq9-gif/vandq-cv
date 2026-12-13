@@ -6,7 +6,7 @@ const TIKTOK_LIVE = {
    "title": "Nghỉ việc sau 9 năm khó hơn tôi nghĩ #nghiviec #countdown #hanhtrinhmo #diemrecuocsong #tamtrangdilam",
    "views": 131500,
    "likes": 1991,
-   "comments": 359,
+   "comments": 358,
    "date": "2026-01-31"
   },
   "7716206241965411604": {
@@ -20,9 +20,9 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 63600,
-   "likes": 1239,
-   "comments": 146,
+   "views": 63800,
+   "likes": 1245,
+   "comments": 147,
    "date": "2026-11-22"
   },
   "7706851282635590920": {
@@ -36,8 +36,8 @@ const TIKTOK_LIVE = {
   "7709839953856826642": {
    "author": "vandq96",
    "title": "Việc học có thực sự còn giá trị ? Cần có cái nhìn đúng hơn về việc học và cơ hội trong tương lai #learn #nentang #hoctap #kynang",
-   "views": 733,
-   "likes": 23,
+   "views": 735,
+   "likes": 24,
    "comments": 0,
    "date": "2026-11-19"
   },
@@ -60,16 +60,16 @@ const TIKTOK_LIVE = {
   "7707844987957923090": {
    "author": "vandq96",
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
-   "views": 18000,
-   "likes": 288,
+   "views": 18100,
+   "likes": 287,
    "comments": 45,
    "date": "2026-11-14"
   }
  },
  "channels": {
   "vandq96": {
-   "followers": 1335,
-   "likes": 18888,
+   "followers": 1336,
+   "likes": 18897,
    "videos": 289
   },
   "vanrunn": {
@@ -78,5 +78,5 @@ const TIKTOK_LIVE = {
    "videos": 10
   }
  },
- "updated": "2026-12-13T01:51Z"
+ "updated": "2026-12-13T08:03Z"
 };
