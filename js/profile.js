@@ -15,7 +15,7 @@ const PROFILE = {
     "images/new-journey.jpg"
   ],
   "pageBg": {
-    "run": "images/strava-6km.jpg",
+    "run": "images/cover-the-thao.jpg",
     "cv": "images/uploads/2612080902-bia-anh-xanh.jpg"
   },
   "covers": {

@@ -573,3 +573,5 @@ img.brand-mark{object-fit:cover;background:#000;padding:0}
   .hero-card .who{margin-top:10px}
   .page-hero .container{padding:48px 0 40px}
 }
+/* Ảnh bìa chạy bộ: chủ thể bên phải */
+.page-hero .bg[data-bg="run"]{background-position:right center;opacity:.7}
