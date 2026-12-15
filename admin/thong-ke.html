@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thống kê truy cập</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14.5px;color:#1f2a27;background:#f3f4f2}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 22px 60px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#5d6763;margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5dad7;background:#fff;color:#1f2a27;border-radius:9px;padding:7px 13px;font:inherit;font-weight:600;cursor:pointer;min-height:36px;text-decoration:none}
+.btn.on,.btn.pri{background:var(--c,#3f6656);border-color:var(--c,#3f6656);color:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.sw{display:inline-flex;background:#fff;border-radius:12px;padding:4px;box-shadow:0 4px 16px rgba(20,30,30,.06)}
+.sw button{border:0;background:none;font:inherit;font-weight:700;padding:10px 18px;border-radius:9px;cursor:pointer;color:#5d6763}
+.sw button.on{background:var(--c);color:#fff}
+.card{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 4px 16px rgba(20,30,30,.06);margin-bottom:14px;overflow-x:auto}
+.card h3{margin:0 0 12px;font-size:15.5px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 16px rgba(20,30,30,.06);border-top:4px solid var(--c)}
+.kpi b{display:block;font-size:30px;line-height:1.15;color:var(--c)}.kpi span{font-size:13px;color:#5d6763}
+.chart{display:flex;align-items:flex-end;gap:4px;height:170px;border-bottom:1px solid #e2e5df;padding-top:22px}
+.chart div{flex:1;background:var(--c);border-radius:5px 5px 0 0;min-height:2px;position:relative;opacity:.9}
+.chart div:hover{opacity:1}.chart div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:#1f2a27;margin-bottom:2px;white-space:nowrap}
+.chart div:hover::after{content:attr(data-t);position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#1f2a27;color:#fff;font-size:11.5px;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.xl{display:flex;gap:4px;font-size:11px;color:#7a837f;margin-top:4px}.xl span{flex:1;text-align:center;overflow:hidden;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 6px;border-bottom:1px solid #eef0ee;text-align:left;font-size:13.5px;vertical-align:middle}
+th{font-size:12px;color:#7a837f;font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}td.n{font-weight:700}
+.meter{height:6px;background:#eef1ef;border-radius:99px;margin-top:5px}.meter i{display:block;height:100%;background:var(--c);border-radius:99px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g2>.card{margin:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.hi{background:#e3f3e8;color:#1f7a45}.mid{background:#fff3d6;color:#8a6200}.lo{background:#f1f2f1;color:#7a837f}
+.note{background:#fff8e6;border:1px solid #f1d08a;border-radius:10px;padding:10px 12px}
+.err{background:#fdecea;border:1px solid #f0a59d;border-radius:10px;padding:10px 12px}
+.hint{font-size:12.5px;color:#7a837f}
+input[type=password]{font:inherit;padding:9px 11px;border:1px solid #d5dad7;border-radius:9px;min-width:260px;flex:1}
+ol li{margin:5px 0}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}.g2>.card{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function () {
+"use strict";
+const API = "https://vandq.goatcounter.com/api/v0";
+const SITES = { cv: { host: "cv.vandq.id.vn", name: "Web CV", sub: "cv.vandq.id.vn", c: "#3f6656" }, main: { host: "vandq.id.vn", name: "Web chính", sub: "vandq.id.vn", c: "#2d4a6e" } };
+const params = new URLSearchParams(location.search);
+let SITE = params.get("site") || (location.host.startsWith("cv.") ? "cv" : "main"), RANGE = 7;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const key = () => localStorage.getItem("gc_key") || "";
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function gc(p) {
+  const r = await fetch(API + p, { headers: { Authorization: "Bearer " + key(), "Content-Type": "application/json" } });
+  if (r.status === 429) { await sleep(1300); return gc(p); }
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "Mã API chưa đúng hoặc chưa có quyền đọc thống kê" : "GoatCounter báo lỗi " + r.status);
+  return r.json();
+}
+/* Chuẩn hóa đường dẫn: GoatCounter thêm "/" ở đầu và có thể bỏ "/" ở cuối */
+const norm = p => String(p || "").replace(/^\/+/, "");
+const siteOf = p => { const n = norm(p); return n.startsWith("cv.vandq.id.vn") ? "cv" : n.startsWith("vandq.id.vn") || n.startsWith("www.vandq.id.vn") || n.includes("github.io") ? "main" : ""; };
+const pathOf = p => { const n = norm(p); const i = n.indexOf("/"); let s = i < 0 ? "/" : n.slice(i); if (!s.endsWith("/") && !/\.\w+$/.test(s)) s += "/"; return s; };
+let CVDATA = null;
+async function cvData() {
+  if (CVDATA) return CVDATA;
+  try { const t = await (await fetch((location.host.startsWith("cv.") ? "../" : "https://cv.vandq.id.vn/") + "js/data.js", { cache: "no-store" })).text(); CVDATA = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch (e) { CVDATA = { positions: [] }; }
+  return CVDATA;
+}
+const cleanTitle = t => String(t || "").replace(/\s*[–|-]\s*Đinh Quý Văn\s*$/, "").replace(/^Đinh Quý Văn\s*[–|-]\s*/, "").trim();
+function pageLabel(hit) {
+  const p = pathOf(hit.path), t = cleanTitle(hit.title);
+  if (p === "/" || p === "/index.html") return SITE === "cv" ? "Trang đầu" : "Trang chủ";
+  return t || p;
+}
+function srcName(n) {
+  if (!n) return "Gõ thẳng địa chỉ / không rõ";
+  if (n.startsWith("link-rieng:")) return "🔗 " + n.slice(11);
+  if (/zalo/i.test(n)) return "Zalo"; if (/messenger|m\.me/i.test(n)) return "Messenger";
+  if (/facebook|fb\.com|fb\.me/i.test(n)) return "Facebook"; if (/google/i.test(n)) return "Google";
+  if (/tiktok/i.test(n)) return "TikTok"; if (/cv\.vandq/i.test(n)) return "Từ web CV"; if (/vandq\.id\.vn/i.test(n)) return "Từ web chính";
+  return n;
+}
+const DEV = n => /phone/i.test(n) && !/tablet/i.test(n) ? "📱 Điện thoại" : /tablet/i.test(n) ? "📱 Máy tính bảng" : /monitor|laptop|computer/i.test(n) ? "💻 Máy tính" : "Không rõ";
+const merge = l => { const m = {}; l.forEach(([k, v]) => m[k] = (m[k] || 0) + v); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+function rows(list, head) {
+  if (!list.length) return `<p class="hint">Chưa có dữ liệu trong khoảng này.</p>`;
+  const mx = list[0][1] || 1, tot = list.reduce((s, r) => s + r[1], 0) || 1;
+  return `<table>${head ? `<tr><th>${head[0]}</th><th class="n">${head[1]}</th><th class="n">%</th></tr>` : ""}${list.map(r => `<tr><td>${esc(r[0])}<div class="meter"><i style="width:${Math.max(2, r[1] / mx * 100)}%"></i></div></td><td class="n">${r[1]}</td><td class="n" style="font-weight:400;color:#7a837f">${Math.round(r[1] / tot * 100)}%</td></tr>`).join("")}</table>`;
+}
+function render() {
+  const app = $("#app"), S = SITES[SITE];
+  document.documentElement.style.setProperty("--c", S.c);
+  if (!key()) {
+    app.innerHTML = `<h1>📊 Thống kê truy cập</h1><p class="sub">Kết nối GoatCounter một lần trên trình duyệt này.</p>
+    <div class="card"><ol><li>Mở <a href="https://vandq.goatcounter.com" target="_blank" rel="noopener">vandq.goatcounter.com</a>, bấm <b>vandq9@</b> trên cùng → <b>API</b>.</li>
+    <li>Tạo mã mới: Name <code>admin</code>, chỉ tích <b>Read statistics</b>, bấm tạo rồi copy mã.</li><li>Dán vào ô dưới, bấm Lưu.</li></ol>
+    <div class="bar"><input type="password" id="k" placeholder="Dán mã API GoatCounter"><button class="btn pri" id="ks">Lưu</button></div><div id="kst"></div></div>`;
+    $("#ks").onclick = async () => { const v = $("#k").value.trim(); if (!v) return; localStorage.setItem("gc_key", v); try { await gc("/stats/total"); render(); } catch (e) { localStorage.removeItem("gc_key"); $("#kst").innerHTML = `<div class="err">❌ ${esc(e.message)}</div>`; } };
+    return;
+  }
+  app.innerHTML = `<h1>📊 Thống kê truy cập</h1><p class="sub">Không ghi tên hay thông tin cá nhân người xem. Số liệu có thể thấp hơn thực tế một chút do trình chặn quảng cáo.</p>
+  <div class="bar"><div class="sw">${Object.entries(SITES).map(([k, s]) => `<button data-s="${k}" class="${k === SITE ? "on" : ""}">${s.name}<br><small style="font-weight:500;opacity:.8">${s.sub}</small></button>`).join("")}</div>
+  <span style="flex:1"></span>${[[1, "Hôm nay"], [7, "7 ngày"], [30, "30 ngày"], [90, "3 tháng"], [365, "1 năm"]].map(([d, t]) => `<button class="btn${d === RANGE ? " on" : ""}" data-d="${d}">${t}</button>`).join("")}
+  <button class="btn" id="kx" title="Đổi mã API">⚙</button></div><div id="box"><div class="note">Đang tải số liệu ${S.name}…</div></div>`;
+  app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { SITE = b.dataset.s; render(); });
+  app.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { RANGE = +b.dataset.d; render(); });
+  $("#kx").onclick = () => { if (confirm("Xóa mã API khỏi trình duyệt này?")) { localStorage.removeItem("gc_key"); render(); } };
+  load().catch(e => $("#box").innerHTML = `<div class="err">❌ ${esc(e.message)}</div>`);
+}
+async function load() {
+  const end = new Date(), start = new Date(); if (RANGE === 1) start.setHours(0, 0, 0, 0); else start.setDate(start.getDate() - RANGE + 1);
+  const iso = d => d.toISOString().slice(0, 19) + "Z", qs = `start=${iso(start)}&end=${iso(end)}`;
+  const hits = await gc(`/stats/hits?${qs}&limit=100`);
+  const all = (hits.hits || []), mine = all.filter(x => x.event ? siteOf((x.path.split(" @ ")[1] || "")) === SITE : siteOf(x.path) === SITE);
+  const pages = mine.filter(x => !x.event), evs = mine.filter(x => x.event);
+  const views = pages.reduce((s, x) => s + x.count, 0);
+  const sumEv = re => evs.filter(e => re.test(e.path)).reduce((s, e) => s + e.count, 0);
+  // Biểu đồ: cộng theo ngày từ các trang của web đang chọn
+  const day = {}; pages.forEach(p => (p.stats || []).forEach(s => day[s.day] = (day[s.day] || 0) + (s.daily || 0)));
+  let keys = [], vals = [];
+  const d0 = new Date(start); d0.setHours(0, 0, 0, 0);
+  const allDays = []; const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  for (let d = new Date(d0); d <= end; d.setDate(d.getDate() + 1)) allDays.push(ymd(d));
+  if (RANGE === 1) { const hr = Array(24).fill(0); pages.forEach(p => (p.stats || []).slice(-1).forEach(s => (s.hourly || []).forEach((v, i) => hr[i] += v))); keys = hr.map((_, i) => i + "h"); vals = hr; }
+  else if (RANGE <= 30) { keys = allDays.map(k => k.slice(8, 10) + "/" + k.slice(5, 7)); vals = allDays.map(k => day[k] || 0); }
+  else { const g = {}; allDays.forEach(k => { const lab = RANGE > 120 ? "T" + +k.slice(5, 7) + "/" + k.slice(2, 4) : "Tuần " + k.slice(8, 10) + "/" + k.slice(5, 7); if (RANGE <= 120) { const dt = new Date(k); const mon = new Date(dt); mon.setDate(dt.getDate() - ((dt.getDay() + 6) % 7)); const l = "Tuần " + String(mon.getDate()).padStart(2, "0") + "/" + String(mon.getMonth() + 1).padStart(2, "0"); g[l] = (g[l] || 0) + (day[k] || 0); } else g[lab] = (g[lab] || 0) + (day[k] || 0); }); keys = Object.keys(g); vals = Object.values(g); }
+  const mx = Math.max(1, ...vals), step = Math.ceil(keys.length / 12);
+  const chart = `<div class="chart">${vals.map((v, i) => `<div style="height:${v / mx * 100}%" data-t="${keys[i]}: ${v} lượt">${v && keys.length <= 31 ? `<span>${v}</span>` : ""}</div>`).join("")}</div><div class="xl">${keys.map((k, i) => `<span>${i % step === 0 ? k : ""}</span>`).join("")}</div>`;
+  // Nguồn truy cập theo từng trang của web đang chọn
+  const refAgg = [];
+  for (const p of pages.slice(0, 12)) { try { const r = await gc(`/stats/hits/${p.path_id}?${qs}&limit=20`); (r.refs || r.stats || []).forEach(x => refAgg.push([srcName(x.name), x.count])); } catch (e) {} await sleep(260); }
+  const refRows = merge(refAgg);
+  let sizes = { stats: [] }, locs = { stats: [] };
+  try { sizes = await gc(`/stats/sizes?${qs}&limit=20`); await sleep(260); locs = await gc(`/stats/locations?${qs}&limit=20`); } catch (e) {}
+  const pageRows = merge(pages.map(x => [pageLabel(x), x.count])).slice(0, 15);
+  const evRows = merge(evs.map(x => [x.path.split(" @ ")[0], x.count]));
+  const companies = refRows.filter(r => r[0].startsWith("🔗"));
+  let posTable = "";
+  if (SITE === "cv") {
+    const D = await cvData();
+    const list = (D.positions || []).map(p => ({ slug: p.slug, title: p.title })).concat(D.service ? [{ slug: D.service.slug, title: "Dịch vụ kế toán" }] : []);
+    posTable = `<div class="card"><h3>Từng vị trí ứng tuyển: bao nhiêu người xem, bao nhiêu người hành động</h3><table><tr><th>Trang</th><th class="n">Lượt xem</th><th class="n">Tải CV</th><th class="n">Bấm liên hệ</th><th class="n">Mức quan tâm</th></tr>${list.map(p => {
+      const v = pages.filter(x => pathOf(x.path).startsWith("/" + p.slug + "/")).reduce((s, x) => s + x.count, 0);
+      const on = e => pathOf(e.path.split(" @ ")[1] || "").startsWith("/" + p.slug + "/");
+      const pdf = evs.filter(e => on(e) && /^Tải CV PDF/.test(e.path)).reduce((s, e) => s + e.count, 0);
+      const ct = evs.filter(e => on(e) && /^(Nhắn Zalo|Gọi điện|Gửi email)/.test(e.path)).reduce((s, e) => s + e.count, 0);
+      const r = v ? (pdf + ct) / v : 0, pill = !v ? `<span class="pill lo">chưa có lượt xem</span>` : r >= .15 ? `<span class="pill hi">Cao ${Math.round(r * 100)}%</span>` : r > 0 ? `<span class="pill mid">Vừa ${Math.round(r * 100)}%</span>` : `<span class="pill lo">Chưa ai liên hệ</span>`;
+      return `<tr><td>${esc(p.title)}</td><td class="n">${v}</td><td class="n">${pdf}</td><td class="n">${ct}</td><td class="n">${pill}</td></tr>`;
+    }).join("")}</table><p class="hint">Mức quan tâm = (tải CV + bấm liên hệ) ÷ lượt xem. Trang nhiều người xem mà ít người liên hệ thì nên sửa nội dung.</p></div>`;
+  }
+  const S = SITES[SITE];
+  $("#box").innerHTML = `
+  <div class="kpis"><div class="kpi"><b>${views}</b><span>lượt xem ${S.name}</span></div>
+  <div class="kpi"><b>${pages.length}</b><span>trang có người xem</span></div>
+  ${SITE === "cv" ? `<div class="kpi"><b>${sumEv(/^Tải CV PDF/)}</b><span>lần tải CV PDF</span></div>` : `<div class="kpi"><b>${sumEv(/^Mở mạng xã hội/)}</b><span>lần mở TikTok / Facebook</span></div>`}
+  <div class="kpi"><b>${sumEv(/^(Nhắn Zalo|Gọi điện|Gửi email)/)}</b><span>lần bấm Zalo / gọi / email</span></div></div>
+  <div class="card"><h3>Lượt xem ${RANGE === 1 ? "theo giờ hôm nay" : RANGE <= 30 ? "theo ngày" : RANGE <= 120 ? "theo tuần" : "theo tháng"} – ${S.name}</h3>${chart}</div>
+  ${posTable}
+  ${companies.length ? `<div class="card"><h3>🔗 Công ty đã mở link riêng</h3>${rows(companies, ["Công ty", "Lượt mở"])}</div>` : ""}
+  <div class="g2"><div class="card"><h3>Trang được xem nhiều nhất</h3>${rows(pageRows, ["Trang", "Lượt xem"])}</div>
+  <div class="card"><h3>Nút được bấm</h3>${rows(evRows, ["Nút", "Lần bấm"])}</div></div>
+  <div style="height:14px"></div>
+  <div class="g2"><div class="card"><h3>Khách đến từ đâu</h3>${rows(refRows, ["Nguồn", "Lượt"])}</div>
+  <div class="card"><h3>Thiết bị <small class="hint">(cả 2 web)</small></h3>${rows(merge((sizes.stats || []).map(x => [DEV(x.name), x.count])))}<h3 style="margin-top:16px">Quốc gia <small class="hint">(cả 2 web)</small></h3>${rows((locs.stats || []).map(x => [x.name || "Không rõ", x.count]))}</div></div>
+  <p class="hint" style="margin-top:14px">Bảng gốc (tiếng Anh): <a href="https://vandq.goatcounter.com" target="_blank" rel="noopener">vandq.goatcounter.com</a></p>`;
+}
+render();
+})();
+</script>
+</body>
+</html>
