@@ -575,3 +575,15 @@ img.brand-mark{object-fit:cover;background:#000;padding:0}
 }
 /* Ảnh bìa chạy bộ: chủ thể bên phải */
 .page-hero .bg[data-bg="run"]{background-position:right center;opacity:.7}
+/* Trang Chạy bộ: ảnh bìa + ô thành tích nổi trên ảnh thành một khối */
+.run-hero .bg[data-bg="run"]{opacity:.85}
+.run-hero::before{background:linear-gradient(90deg,rgba(8,10,14,.88) 0%,rgba(8,10,14,.55) 45%,rgba(8,10,14,.1) 75%),linear-gradient(0deg,rgba(8,10,14,.75) 0%,transparent 45%)}
+.run-hero .container{padding:72px 0 44px}
+.run-hero .run-stats{margin-top:64px}
+.run-hero .run-stat{background:rgba(14,17,23,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .2s,background .2s}
+.run-hero .run-stat:hover{transform:translateY(-3px);background:rgba(14,17,23,.7)}
+.run-hero .run-stat span{color:#dfe3ea}
+@media (max-width:860px){.run-hero .bg[data-bg="run"]{background-position:78% center}.run-hero .run-stats{margin-top:36px}}
+@media (max-width:860px){.run-hero::before{background:linear-gradient(180deg,rgba(8,10,14,.9) 0%,rgba(8,10,14,.72) 55%,rgba(8,10,14,.5) 100%)}}
+.run-hero::before{z-index:1}
+.run-hero .bg[data-bg="run"]{opacity:1}
