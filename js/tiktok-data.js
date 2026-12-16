@@ -12,7 +12,7 @@ const TIKTOK_LIVE = {
   "7716206241965411604": {
    "author": "vanrunn",
    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 163,
+   "views": 164,
    "likes": 7,
    "comments": 0,
    "date": "2026-12-06"
@@ -20,8 +20,8 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 67100,
-   "likes": 1328,
+   "views": 67200,
+   "likes": 1335,
    "comments": 154,
    "date": "2026-11-22"
   },
@@ -68,8 +68,8 @@ const TIKTOK_LIVE = {
  },
  "channels": {
   "vandq96": {
-   "followers": 1337,
-   "likes": 19071,
+   "followers": 1338,
+   "likes": 19095,
    "videos": 291
   },
   "vanrunn": {
@@ -78,5 +78,5 @@ const TIKTOK_LIVE = {
    "videos": 12
   }
  },
- "updated": "2026-12-16T01:20Z"
+ "updated": "2026-12-16T07:01Z"
 };
