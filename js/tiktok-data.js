@@ -6,13 +6,13 @@ const TIKTOK_LIVE = {
    "title": "Nghỉ việc sau 9 năm khó hơn tôi nghĩ #nghiviec #countdown #hanhtrinhmo #diemrecuocsong #tamtrangdilam",
    "views": 131600,
    "likes": 1993,
-   "comments": 358,
+   "comments": 359,
    "date": "2026-01-31"
   },
   "7716206241965411604": {
    "author": "vanrunn",
    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 170,
+   "views": 171,
    "likes": 7,
    "comments": 0,
    "date": "2026-12-06"
@@ -20,15 +20,15 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 69100,
-   "likes": 1388,
+   "views": 69300,
+   "likes": 1393,
    "comments": 157,
    "date": "2026-11-22"
   },
   "7706851282635590920": {
    "author": "vandq96",
    "title": "PR 10km - 49:40s 🤫 #chaybo #marathon #longrun #kyluat #nentang",
-   "views": 315,
+   "views": 316,
    "likes": 15,
    "comments": 2,
    "date": "2026-11-11"
@@ -36,7 +36,7 @@ const TIKTOK_LIVE = {
   "7709839953856826642": {
    "author": "vandq96",
    "title": "Việc học có thực sự còn giá trị ? Cần có cái nhìn đúng hơn về việc học và cơ hội trong tương lai #learn #nentang #hoctap #kynang",
-   "views": 748,
+   "views": 749,
    "likes": 24,
    "comments": 0,
    "date": "2026-11-19"
@@ -44,7 +44,7 @@ const TIKTOK_LIVE = {
   "7708926537755528455": {
    "author": "vandq96",
    "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
-   "views": 610,
+   "views": 611,
    "likes": 20,
    "comments": 0,
    "date": "2026-11-17"
@@ -69,14 +69,14 @@ const TIKTOK_LIVE = {
  "channels": {
   "vandq96": {
    "followers": 1343,
-   "likes": 19189,
+   "likes": 19198,
    "videos": 291
   },
   "vanrunn": {
-   "followers": 101,
-   "likes": 614,
+   "followers": 102,
+   "likes": 615,
    "videos": 15
   }
  },
- "updated": "2026-12-20T06:56Z"
+ "updated": "2026-12-20T12:55Z"
 };
