@@ -20,8 +20,8 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 69300,
-   "likes": 1393,
+   "views": 69500,
+   "likes": 1398,
    "comments": 157,
    "date": "2026-11-22"
   },
@@ -60,23 +60,23 @@ const TIKTOK_LIVE = {
   "7707844987957923090": {
    "author": "vandq96",
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
-   "views": 18900,
-   "likes": 300,
+   "views": 19000,
+   "likes": 301,
    "comments": 48,
    "date": "2026-11-14"
   }
  },
  "channels": {
   "vandq96": {
-   "followers": 1343,
-   "likes": 19198,
+   "followers": 1344,
+   "likes": 19209,
    "videos": 291
   },
   "vanrunn": {
    "followers": 102,
-   "likes": 615,
-   "videos": 15
+   "likes": 622,
+   "videos": 16
   }
  },
- "updated": "2026-12-20T12:55Z"
+ "updated": "2026-12-20T18:53Z"
 };
