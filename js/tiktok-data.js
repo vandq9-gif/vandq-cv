@@ -20,15 +20,15 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 69500,
-   "likes": 1398,
+   "views": 69700,
+   "likes": 1405,
    "comments": 157,
    "date": "2026-11-22"
   },
   "7706851282635590920": {
    "author": "vandq96",
    "title": "PR 10km - 49:40s 🤫 #chaybo #marathon #longrun #kyluat #nentang",
-   "views": 316,
+   "views": 317,
    "likes": 15,
    "comments": 2,
    "date": "2026-11-11"
@@ -44,7 +44,7 @@ const TIKTOK_LIVE = {
   "7708926537755528455": {
    "author": "vandq96",
    "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
-   "views": 611,
+   "views": 612,
    "likes": 20,
    "comments": 0,
    "date": "2026-11-17"
@@ -68,15 +68,15 @@ const TIKTOK_LIVE = {
  },
  "channels": {
   "vandq96": {
-   "followers": 1344,
-   "likes": 19209,
+   "followers": 1343,
+   "likes": 19221,
    "videos": 291
   },
   "vanrunn": {
    "followers": 102,
-   "likes": 622,
+   "likes": 623,
    "videos": 16
   }
  },
- "updated": "2026-12-20T18:53Z"
+ "updated": "2026-12-21T01:34Z"
 };
