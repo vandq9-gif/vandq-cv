@@ -20,8 +20,8 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 69900,
-   "likes": 1407,
+   "views": 70000,
+   "likes": 1413,
    "comments": 157,
    "date": "2026-11-22"
   },
@@ -53,7 +53,7 @@ const TIKTOK_LIVE = {
    "author": "vandq96",
    "title": "P10 : 30 tuổi, mình được trọng dụng. 40 tuổi, lớp lãnh đạo trẻ lên, họ nhìn mình rất khác. Không phải mình kém đi, mà vì mình đứng yên quá lâu. #congnghiep #daihoc #nentang #kynang #cohoi",
    "views": 13500,
-   "likes": 238,
+   "likes": 239,
    "comments": 33,
    "date": "2026-11-24"
   },
@@ -69,14 +69,14 @@ const TIKTOK_LIVE = {
  "channels": {
   "vandq96": {
    "followers": 1342,
-   "likes": 19238,
+   "likes": 19248,
    "videos": 291
   },
   "vanrunn": {
    "followers": 102,
-   "likes": 624,
+   "likes": 625,
    "videos": 16
   }
  },
- "updated": "2026-12-21T07:28Z"
+ "updated": "2026-12-21T13:06Z"
 };
