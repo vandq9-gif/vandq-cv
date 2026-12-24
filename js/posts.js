@@ -1,6 +1,19 @@
 /* Danh sách bài viết */
 const POSTS = [
   {
+    "slug": "vnexpress-marathon-hai-phong-2026-truoc-ngay-dua",
+    "title": "VnExpress Marathon Hải Phòng 2026: 3 ngày trước Half Marathon chính thức",
+    "date": "2026-12-24",
+    "desc": "Cẩm nang cự ly 21 km VnExpress Marathon Hải Phòng 27/12/2026: giờ xuất phát, cung đường nhìn từ trên cao, COT, trạm nước, nhận BIB, gửi đồ, thời tiết – và hành trình hơn 1.100 km tập luyện của tôi.",
+    "short": "Cẩm nang cự ly 21 km: giờ xuất phát, cung đường nhìn từ trên cao, COT, trạm nước, nhận BIB, gửi đồ – và hành trình hơn 1.100 km tập luyện của tôi.",
+    "cat": "Sức khỏe & kỷ luật",
+    "emoji": "🏃",
+    "color": "#c8102e",
+    "key": "suc-khoe",
+    "img": "images/posts/vmhp-2026/cover.jpg",
+    "read": 7
+  },
+  {
     "slug": "31-tuoi-bia-hong-chua-co-bia-do-se-khong-thieu",
     "title": "31 tuổi: bìa hồng thì chưa có, nhưng bìa đỏ thì sẽ không thiếu",
     "date": "2026-12-08",
