@@ -6,7 +6,7 @@ const TIKTOK_LIVE = {
    "title": "Nghỉ việc sau 9 năm khó hơn tôi nghĩ #nghiviec #countdown #hanhtrinhmo #diemrecuocsong #tamtrangdilam",
    "views": 131700,
    "likes": 1994,
-   "comments": 358,
+   "comments": 357,
    "date": "2026-01-31"
   },
   "7716206241965411604": {
@@ -69,14 +69,14 @@ const TIKTOK_LIVE = {
  "channels": {
   "vandq96": {
    "followers": 1342,
-   "likes": 19372,
+   "likes": 19373,
    "videos": 294
   },
   "vanrunn": {
    "followers": 106,
-   "likes": 693,
-   "videos": 19
+   "likes": 698,
+   "videos": 20
   }
  },
- "updated": "2026-12-25T12:56Z"
+ "updated": "2026-12-25T18:51Z"
 };
