@@ -1,6 +1,19 @@
 /* Danh sách bài viết */
 const POSTS = [
   {
+    "slug": "lay-bib-vnexpress-marathon-hai-phong-2026",
+    "title": "Lấy BIB VnExpress Marathon Hải Phòng 2026: Expo, race-kit 21 km và những điều cần biết",
+    "date": "2026-12-25",
+    "desc": "Chiều 25/12 tôi đi lấy BIB VnExpress Marathon Hải Phòng 2026 tại vườn hoa Tố Hữu: không khí Expo, quy trình nhận BIB, bên trong race-kit 21 km và vài lưu ý cho runner chưa nhận kit.",
+    "short": "Không khí Expo ở vườn hoa Tố Hữu, quy trình nhận BIB, bên trong race-kit 21 km và lưu ý cho runner chưa nhận kit.",
+    "cat": "Sức khỏe & kỷ luật",
+    "emoji": "🎽",
+    "color": "#c8102e",
+    "key": "suc-khoe",
+    "img": "images/posts/lay-bib-vmhp-2026/cover.jpg",
+    "read": 5
+  },
+  {
     "slug": "vnexpress-marathon-hai-phong-2026-truoc-ngay-dua",
     "title": "VnExpress Marathon Hải Phòng 2026: 3 ngày trước Half Marathon chính thức",
     "date": "2026-12-24",
