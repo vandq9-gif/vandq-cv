@@ -12,7 +12,7 @@ const TIKTOK_LIVE = {
   "7716206241965411604": {
    "author": "vanrunn",
    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 172,
+   "views": 173,
    "likes": 7,
    "comments": 0,
    "date": "2026-12-06"
@@ -21,14 +21,14 @@ const TIKTOK_LIVE = {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
    "views": 71800,
-   "likes": 1465,
+   "likes": 1467,
    "comments": 166,
    "date": "2026-11-22"
   },
   "7706851282635590920": {
    "author": "vandq96",
    "title": "PR 10km - 49:40s 🤫 #chaybo #marathon #longrun #kyluat #nentang",
-   "views": 318,
+   "views": 319,
    "likes": 15,
    "comments": 2,
    "date": "2026-11-11"
@@ -36,7 +36,7 @@ const TIKTOK_LIVE = {
   "7709839953856826642": {
    "author": "vandq96",
    "title": "Việc học có thực sự còn giá trị ? Cần có cái nhìn đúng hơn về việc học và cơ hội trong tương lai #learn #nentang #hoctap #kynang",
-   "views": 753,
+   "views": 755,
    "likes": 24,
    "comments": 0,
    "date": "2026-11-19"
@@ -44,7 +44,7 @@ const TIKTOK_LIVE = {
   "7708926537755528455": {
    "author": "vandq96",
    "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
-   "views": 615,
+   "views": 617,
    "likes": 20,
    "comments": 0,
    "date": "2026-11-17"
@@ -60,7 +60,7 @@ const TIKTOK_LIVE = {
   "7707844987957923090": {
    "author": "vandq96",
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
-   "views": 19300,
+   "views": 19400,
    "likes": 307,
    "comments": 48,
    "date": "2026-11-14"
@@ -69,14 +69,14 @@ const TIKTOK_LIVE = {
  "channels": {
   "vandq96": {
    "followers": 1341,
-   "likes": 19383,
+   "likes": 19386,
    "videos": 294
   },
   "vanrunn": {
    "followers": 107,
-   "likes": 731,
+   "likes": 740,
    "videos": 20
   }
  },
- "updated": "2026-12-26T12:55Z"
+ "updated": "2026-12-26T21:44Z"
 };
