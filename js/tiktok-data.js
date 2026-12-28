@@ -6,7 +6,7 @@ const TIKTOK_LIVE = {
    "title": "Nghỉ việc sau 9 năm khó hơn tôi nghĩ #nghiviec #countdown #hanhtrinhmo #diemrecuocsong #tamtrangdilam",
    "views": 131700,
    "likes": 1994,
-   "comments": 358,
+   "comments": 357,
    "date": "2026-01-31"
   },
   "7716206241965411604": {
@@ -20,8 +20,8 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 72300,
-   "likes": 1478,
+   "views": 72500,
+   "likes": 1483,
    "comments": 166,
    "date": "2026-11-22"
   },
@@ -69,14 +69,14 @@ const TIKTOK_LIVE = {
  "channels": {
   "vandq96": {
    "followers": 1341,
-   "likes": 19400,
+   "likes": 19407,
    "videos": 294
   },
   "vanrunn": {
    "followers": 110,
-   "likes": 753,
-   "videos": 20
+   "likes": 763,
+   "videos": 21
   }
  },
- "updated": "2026-12-28T06:15Z"
+ "updated": "2026-12-28T16:40Z"
 };
