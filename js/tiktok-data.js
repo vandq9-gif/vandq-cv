@@ -6,24 +6,32 @@ const TIKTOK_LIVE = {
    "title": "Nghỉ việc sau 9 năm khó hơn tôi nghĩ #nghiviec #countdown #hanhtrinhmo #diemrecuocsong #tamtrangdilam",
    "views": 131700,
    "likes": 1994,
-   "comments": 358,
+   "comments": 357,
    "date": "2026-01-31"
   },
-  "7716206241965411604": {
-   "author": "vanrunn",
-   "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 175,
-   "likes": 7,
-   "comments": 0,
-   "date": "2026-12-06"
+  "7724420950254554376": {
+   "author": "vandq96",
+   "title": "9 năm làm 12 tiếng một ngày, chạy không nổi 400m. Sau 9 tháng, mình hoàn thành 21 km đầu tiên: 1:49:01. #chaybo #halfmarathon #vnexpressmarathon #haiphong #21km",
+   "views": 531,
+   "likes": 20,
+   "comments": 4,
+   "date": "2026-12-28"
   },
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 72600,
-   "likes": 1487,
-   "comments": 166,
+   "views": 72800,
+   "likes": 1490,
+   "comments": 167,
    "date": "2026-11-22"
+  },
+  "7717811881771076870": {
+   "author": "vandq96",
+   "title": "P22: 31 tuổi chưa có bìa hồng, nhưng bìa đỏ thì tôi không thiếu. #cauchuyentuban #congnhan #vuahocvualam #ketoan #tuoi30",
+   "views": 587,
+   "likes": 24,
+   "comments": 2,
+   "date": "2026-12-10"
   },
   "7706851282635590920": {
    "author": "vandq96",
@@ -41,6 +49,14 @@ const TIKTOK_LIVE = {
    "comments": 0,
    "date": "2026-11-19"
   },
+  "7716206241965411604": {
+   "author": "vanrunn",
+   "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
+   "views": 175,
+   "likes": 7,
+   "comments": 0,
+   "date": "2026-12-06"
+  },
   "7708926537755528455": {
    "author": "vandq96",
    "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
@@ -49,34 +65,26 @@ const TIKTOK_LIVE = {
    "comments": 0,
    "date": "2026-11-17"
   },
-  "7711712204197760308": {
-   "author": "vandq96",
-   "title": "P10 : 30 tuổi, mình được trọng dụng. 40 tuổi, lớp lãnh đạo trẻ lên, họ nhìn mình rất khác. Không phải mình kém đi, mà vì mình đứng yên quá lâu. #congnghiep #daihoc #nentang #kynang #cohoi",
-   "views": 13500,
-   "likes": 239,
-   "comments": 34,
-   "date": "2026-11-24"
-  },
   "7707844987957923090": {
    "author": "vandq96",
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
    "views": 19500,
-   "likes": 307,
+   "likes": 308,
    "comments": 48,
    "date": "2026-11-14"
   }
  },
  "channels": {
   "vandq96": {
-   "followers": 1341,
-   "likes": 19422,
-   "videos": 294
+   "followers": 1342,
+   "likes": 19435,
+   "videos": 295
   },
   "vanrunn": {
    "followers": 111,
-   "likes": 765,
-   "videos": 21
+   "likes": 774,
+   "videos": 22
   }
  },
- "updated": "2026-12-29T01:49Z"
+ "updated": "2026-12-29T14:56Z"
 };
