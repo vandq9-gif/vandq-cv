@@ -63,8 +63,8 @@ const VIDEOS = [
 /* Hành trình chạy bộ */
 const RUN_STATS = [
   {
-    "v": "1:56:09",
-    "l": "Bán marathon 21 km – sub 2 (06/12/2026)"
+    "v": "1:49:01",
+    "l": "Bán marathon 21 km – VnExpress Marathon Hải Phòng (27/12/2026)"
   },
   {
     "v": "49:40",
@@ -83,9 +83,9 @@ const RUN_STATS = [
 const RUN_MILESTONES = [
   {
     "when": "27/12/2026",
-    "title": "Bán marathon VM Hải Phòng – mục tiêu sub 2",
-    "text": "Giải bán marathon chính thức đầu tiên: hoàn thành 21 km dưới 2 giờ (pace mục tiêu 5:41/km) – sau khi đã chạm sub 2 trong buổi long run.",
-    "post": ""
+    "title": "VnExpress Marathon Hải Phòng 21 km – 1:49:01",
+    "text": "Giải bán marathon chính thức đầu tiên: chip time 1:49:01, pace 5:10/km, hạng chung #672. Nhanh hơn 7 phút so với lần sub 2 ba tuần trước.",
+    "post": "half-marathon-dau-tien-vnexpress-marathon-hai-phong-1-49-01"
   },
   {
     "when": "06/12/2026",

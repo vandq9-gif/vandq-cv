@@ -1,6 +1,19 @@
 /* Danh sách bài viết */
 const POSTS = [
   {
+    "slug": "half-marathon-dau-tien-vnexpress-marathon-hai-phong-1-49-01",
+    "title": "Half Marathon chính thức đầu tiên: 21 km trong 1:49:01 tại VnExpress Marathon Hải Phòng",
+    "date": "2026-12-29",
+    "desc": "27/12/2026 tôi hoàn thành 21 km VnExpress Marathon Hải Phòng với chip time 1:49:01, nhanh hơn mục tiêu sub 2 gần 11 phút. Số liệu, ảnh trên đường chạy và điều còn tiếc nuối.",
+    "short": "Chip time 1:49:01, pace 5:10/km, nhanh hơn mục tiêu sub 2 gần 11 phút – từ người chạy không nổi 400 m sau 9 tháng.",
+    "cat": "Sức khỏe & kỷ luật",
+    "emoji": "🏅",
+    "color": "#c8102e",
+    "key": "suc-khoe",
+    "img": "images/posts/hm-vmhp-2026/cover.jpg",
+    "read": 5
+  },
+  {
     "slug": "lay-bib-vnexpress-marathon-hai-phong-2026",
     "title": "Lấy BIB VnExpress Marathon Hải Phòng 2026: Expo, race-kit 21 km và những điều cần biết",
     "date": "2026-12-25",
