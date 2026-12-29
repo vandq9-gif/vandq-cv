@@ -24,6 +24,14 @@ const VIDEOS = [
     "fixTitle": false
   },
   {
+    "id": "7717811881771076870",
+    "title": "31 Tuổi Thứ Tôi Đang Tích Lũy Từng Ngày",
+    "views": "",
+    "fixTitle": false,
+    "tag": "Kinh nghiệm làm việc",
+    "pinned": false
+  },
+  {
     "id": "7706851282635590920",
     "title": "PR 10 km – 49:40",
     "views": "263",
@@ -50,13 +58,6 @@ const VIDEOS = [
     "title": "Chẳng cần thể hiện với ai, rèn luyện kỷ luật mỗi ngày",
     "views": "467",
     "tag": "Chạy bộ",
-    "fixTitle": false
-  },
-  {
-    "id": "7711712204197760308",
-    "title": "P10: 30 tuổi được trọng dụng, 40 tuổi lớp lãnh đạo trẻ lên – vì mình đứng yên quá lâu",
-    "views": "3.2K",
-    "tag": "Kinh nghiệm làm việc",
     "fixTitle": false
   },
   {
