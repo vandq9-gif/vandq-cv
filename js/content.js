@@ -9,12 +9,12 @@ const VIDEOS = [
     "fixTitle": false
   },
   {
-    "id": "7716206241965411604",
-    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2",
-    "views": "0",
-    "tag": "Chạy bộ",
-    "pinned": false,
-    "fixTitle": false
+    "id": "7724420950254554376",
+    "title": "Half Marathon chính thức đầu tiên ",
+    "views": "",
+    "fixTitle": false,
+    "tag": "Kinh nghiệm làm việc",
+    "pinned": false
   },
   {
     "id": "7710803177699872007",
@@ -35,6 +35,14 @@ const VIDEOS = [
     "title": "Việc học có thực sự còn giá trị?",
     "views": "552",
     "tag": "Học tập",
+    "fixTitle": false
+  },
+  {
+    "id": "7716206241965411604",
+    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2",
+    "views": "0",
+    "tag": "Chạy bộ",
+    "pinned": false,
     "fixTitle": false
   },
   {
