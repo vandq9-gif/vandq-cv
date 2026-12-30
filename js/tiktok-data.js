@@ -12,17 +12,17 @@ const TIKTOK_LIVE = {
   "7724420950254554376": {
    "author": "vandq96",
    "title": "9 năm làm 12 tiếng một ngày, chạy không nổi 400m. Sau 9 tháng, mình hoàn thành 21 km đầu tiên: 1:49:01. #chaybo #halfmarathon #vnexpressmarathon #haiphong #21km",
-   "views": 666,
-   "likes": 24,
+   "views": 724,
+   "likes": 26,
    "comments": 6,
    "date": "2026-12-28"
   },
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 72900,
-   "likes": 1501,
-   "comments": 167,
+   "views": 73000,
+   "likes": 1502,
+   "comments": 168,
    "date": "2026-11-22"
   },
   "7717811881771076870": {
@@ -77,14 +77,14 @@ const TIKTOK_LIVE = {
  "channels": {
   "vandq96": {
    "followers": 1342,
-   "likes": 19451,
+   "likes": 19456,
    "videos": 295
   },
   "vanrunn": {
    "followers": 111,
-   "likes": 776,
-   "videos": 22
+   "likes": 782,
+   "videos": 23
   }
  },
- "updated": "2026-12-30T06:11Z"
+ "updated": "2026-12-30T14:12Z"
 };
