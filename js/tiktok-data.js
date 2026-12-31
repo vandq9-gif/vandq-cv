@@ -6,23 +6,23 @@ const TIKTOK_LIVE = {
    "title": "Nghỉ việc sau 9 năm khó hơn tôi nghĩ #nghiviec #countdown #hanhtrinhmo #diemrecuocsong #tamtrangdilam",
    "views": 131700,
    "likes": 1994,
-   "comments": 357,
+   "comments": 358,
    "date": "2026-01-31"
   },
   "7724420950254554376": {
    "author": "vandq96",
    "title": "9 năm làm 12 tiếng một ngày, chạy không nổi 400m. Sau 9 tháng, mình hoàn thành 21 km đầu tiên: 1:49:01. #chaybo #halfmarathon #vnexpressmarathon #haiphong #21km",
-   "views": 770,
-   "likes": 26,
-   "comments": 5,
+   "views": 801,
+   "likes": 28,
+   "comments": 6,
    "date": "2026-12-28"
   },
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 73200,
-   "likes": 1507,
-   "comments": 168,
+   "views": 73300,
+   "likes": 1511,
+   "comments": 169,
    "date": "2026-11-22"
   },
   "7717811881771076870": {
@@ -52,7 +52,7 @@ const TIKTOK_LIVE = {
   "7716206241965411604": {
    "author": "vanrunn",
    "title": "[My first HM] Cứ đi rồi sẽ đến ! Thật cảm xúc khi lần đầu tôi chạm đến HM Sub 2 #chaybo #HM #nentang #race #chalenger",
-   "views": 177,
+   "views": 178,
    "likes": 7,
    "comments": 0,
    "date": "2026-12-06"
@@ -77,14 +77,14 @@ const TIKTOK_LIVE = {
  "channels": {
   "vandq96": {
    "followers": 1342,
-   "likes": 19461,
-   "videos": 295
+   "likes": 19480,
+   "videos": 296
   },
   "vanrunn": {
-   "followers": 112,
-   "likes": 784,
+   "followers": 114,
+   "likes": 790,
    "videos": 23
   }
  },
- "updated": "2026-12-30T23:34Z"
+ "updated": "2026-12-31T06:10Z"
 };
