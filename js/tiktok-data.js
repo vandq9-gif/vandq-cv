@@ -12,15 +12,15 @@ const TIKTOK_LIVE = {
   "7724420950254554376": {
    "author": "vandq96",
    "title": "9 năm làm 12 tiếng một ngày, chạy không nổi 400m. Sau 9 tháng, mình hoàn thành 21 km đầu tiên: 1:49:01. #chaybo #halfmarathon #vnexpressmarathon #haiphong #21km",
-   "views": 801,
-   "likes": 28,
+   "views": 852,
+   "likes": 29,
    "comments": 6,
    "date": "2026-12-28"
   },
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 73300,
+   "views": 73400,
    "likes": 1511,
    "comments": 169,
    "date": "2026-11-22"
@@ -28,7 +28,7 @@ const TIKTOK_LIVE = {
   "7717811881771076870": {
    "author": "vandq96",
    "title": "P22: 31 tuổi chưa có bìa hồng, nhưng bìa đỏ thì tôi không thiếu. #cauchuyentuban #congnhan #vuahocvualam #ketoan #tuoi30",
-   "views": 588,
+   "views": 591,
    "likes": 24,
    "comments": 2,
    "date": "2026-12-10"
@@ -36,7 +36,7 @@ const TIKTOK_LIVE = {
   "7706851282635590920": {
    "author": "vandq96",
    "title": "PR 10km - 49:40s 🤫 #chaybo #marathon #longrun #kyluat #nentang",
-   "views": 319,
+   "views": 320,
    "likes": 15,
    "comments": 2,
    "date": "2026-11-11"
@@ -44,7 +44,7 @@ const TIKTOK_LIVE = {
   "7709839953856826642": {
    "author": "vandq96",
    "title": "Việc học có thực sự còn giá trị ? Cần có cái nhìn đúng hơn về việc học và cơ hội trong tương lai #learn #nentang #hoctap #kynang",
-   "views": 755,
+   "views": 756,
    "likes": 24,
    "comments": 0,
    "date": "2026-11-19"
@@ -60,7 +60,7 @@ const TIKTOK_LIVE = {
   "7708926537755528455": {
    "author": "vandq96",
    "title": "Cứ vậy thôi, chẳng cần phải thể hiện với ai, rèn luyện mỗi ngày sự kỷ luật #chaybo #nentang #longrun #kyluat #hanhtrinhmoi",
-   "views": 618,
+   "views": 619,
    "likes": 20,
    "comments": 0,
    "date": "2026-11-17"
@@ -69,22 +69,22 @@ const TIKTOK_LIVE = {
    "author": "vandq96",
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
    "views": 19600,
-   "likes": 308,
+   "likes": 309,
    "comments": 48,
    "date": "2026-11-14"
   }
  },
  "channels": {
   "vandq96": {
-   "followers": 1342,
-   "likes": 19480,
+   "followers": 1343,
+   "likes": 19494,
    "videos": 296
   },
   "vanrunn": {
    "followers": 114,
-   "likes": 790,
-   "videos": 23
+   "likes": 804,
+   "videos": 25
   }
  },
- "updated": "2026-12-31T06:10Z"
+ "updated": "2026-12-31T14:26Z"
 };
