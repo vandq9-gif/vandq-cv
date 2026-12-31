@@ -12,7 +12,7 @@ const TIKTOK_LIVE = {
   "7724420950254554376": {
    "author": "vandq96",
    "title": "9 năm làm 12 tiếng một ngày, chạy không nổi 400m. Sau 9 tháng, mình hoàn thành 21 km đầu tiên: 1:49:01. #chaybo #halfmarathon #vnexpressmarathon #haiphong #21km",
-   "views": 852,
+   "views": 876,
    "likes": 29,
    "comments": 6,
    "date": "2026-12-28"
@@ -20,8 +20,8 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 73400,
-   "likes": 1511,
+   "views": 73600,
+   "likes": 1516,
    "comments": 169,
    "date": "2026-11-22"
   },
@@ -29,7 +29,7 @@ const TIKTOK_LIVE = {
    "author": "vandq96",
    "title": "P22: 31 tuổi chưa có bìa hồng, nhưng bìa đỏ thì tôi không thiếu. #cauchuyentuban #congnhan #vuahocvualam #ketoan #tuoi30",
    "views": 591,
-   "likes": 24,
+   "likes": 25,
    "comments": 2,
    "date": "2026-12-10"
   },
@@ -69,22 +69,22 @@ const TIKTOK_LIVE = {
    "author": "vandq96",
    "title": "Tranh cãi mãi về tổ trưởng sản xuất. Nay tổng quát anh em xem cái hiểu vấn đề luôn #nentang #congnghiep #totruong #nghiviec #kynang",
    "views": 19600,
-   "likes": 309,
+   "likes": 310,
    "comments": 48,
    "date": "2026-11-14"
   }
  },
  "channels": {
   "vandq96": {
-   "followers": 1343,
-   "likes": 19494,
+   "followers": 1344,
+   "likes": 19502,
    "videos": 296
   },
   "vanrunn": {
    "followers": 114,
-   "likes": 804,
+   "likes": 805,
    "videos": 25
   }
  },
- "updated": "2026-12-31T14:26Z"
+ "updated": "2026-12-31T23:30Z"
 };
