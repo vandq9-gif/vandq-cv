@@ -12,7 +12,7 @@ const TIKTOK_LIVE = {
   "7724420950254554376": {
    "author": "vandq96",
    "title": "9 năm làm 12 tiếng một ngày, chạy không nổi 400m. Sau 9 tháng, mình hoàn thành 21 km đầu tiên: 1:49:01. #chaybo #halfmarathon #vnexpressmarathon #haiphong #21km",
-   "views": 907,
+   "views": 919,
    "likes": 29,
    "comments": 6,
    "date": "2026-12-28"
@@ -20,16 +20,16 @@ const TIKTOK_LIVE = {
   "7710803177699872007": {
    "author": "vandq96",
    "title": "P7: Đôi khi mình chẳng còn sự lựa chọn nào khác . Chỉ vì một tờ giấy #congnghiep #lamlai #cohoi #hoctap #kynang",
-   "views": 74300,
-   "likes": 1540,
+   "views": 74600,
+   "likes": 1550,
    "comments": 169,
    "date": "2026-11-22"
   },
   "7717811881771076870": {
    "author": "vandq96",
    "title": "P22: 31 tuổi chưa có bìa hồng, nhưng bìa đỏ thì tôi không thiếu. #cauchuyentuban #congnhan #vuahocvualam #ketoan #tuoi30",
-   "views": 600,
-   "likes": 25,
+   "views": 603,
+   "likes": 26,
    "comments": 2,
    "date": "2026-12-10"
   },
@@ -44,7 +44,7 @@ const TIKTOK_LIVE = {
   "7709839953856826642": {
    "author": "vandq96",
    "title": "Việc học có thực sự còn giá trị ? Cần có cái nhìn đúng hơn về việc học và cơ hội trong tương lai #learn #nentang #hoctap #kynang",
-   "views": 757,
+   "views": 759,
    "likes": 24,
    "comments": 0,
    "date": "2026-11-19"
@@ -76,15 +76,15 @@ const TIKTOK_LIVE = {
  },
  "channels": {
   "vandq96": {
-   "followers": 1343,
-   "likes": 19545,
+   "followers": 1344,
+   "likes": 19559,
    "videos": 297
   },
   "vanrunn": {
    "followers": 115,
-   "likes": 815,
+   "likes": 817,
    "videos": 25
   }
  },
- "updated": "2027-01-02T06:00Z"
+ "updated": "2027-01-02T13:35Z"
 };
